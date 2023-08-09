@@ -6,6 +6,7 @@
 //
 
 #import "DemoTableViewCell.h"
+#import <Masonry/Masonry.h>
 
 @implementation DemoTableViewCell
 
@@ -23,10 +24,33 @@
 - (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
-        self.selectionStyle = UITableViewCellSelectionStyleNone;
-        self.contentView.backgroundColor = [UIColor whiteColor];
+        [self initViews];
     }
     return self;
+}
+
+- (void)initViews {
+    self.selectionStyle = UITableViewCellSelectionStyleNone;
+    self.contentView.backgroundColor = [UIColor whiteColor];
+    [self.contentView addSubview:self.stepper];
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    [self.stepper mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.right.offset(-14);
+        make.width.offset(90);
+        make.height.offset(25);
+        make.centerY.equalTo(self.contentView.mas_centerY);
+    }];
+}
+
+#pragma mark - Setter And Getter
+- (SGStepper *)stepper {
+    if (!_stepper) {
+        _stepper = [[SGStepper alloc] init];
+    }
+    return _stepper;
 }
 
 @end

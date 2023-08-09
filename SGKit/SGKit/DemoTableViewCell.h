@@ -6,10 +6,14 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "SGStepper.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface DemoTableViewCell : UITableViewCell
+
+/// 步进器
+@property (nonatomic, strong, nonnull) SGStepper *stepper;
 
 @end
 

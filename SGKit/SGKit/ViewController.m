@@ -14,13 +14,13 @@ static NSString *cellId = @"demoCellId";
 @interface ViewController ()<UITableViewDataSource, UITableViewDelegate>
 
 /// 列表视图
-@property (nonatomic, strong)UITableView *tableView;
+@property (nonatomic, strong, nonnull) UITableView *tableView;
 
 /// Section标题数组
-@property (nonatomic, copy)NSArray <NSString *>*sectionTitleArray;
+@property (nonatomic, copy, nonnull) NSArray <NSString *>*sectionTitleArray;
 
 /// cell标题二维数组
-@property (nonatomic, copy)NSArray <NSArray *>*cellTitleArray;
+@property (nonatomic, copy, nonnull) NSArray <NSArray *>*cellTitleArray;
 
 @end
 
@@ -90,6 +90,7 @@ static NSString *cellId = @"demoCellId";
     }
     return _tableView;
 }
+
 - (NSArray<NSString *> *)sectionTitleArray {
     if (!_sectionTitleArray) {
         _sectionTitleArray = @[
