@@ -1,0 +1,6 @@
+framework module Pods_SGKit_SGKitUITests {
+  umbrella header "Pods-SGKit-SGKitUITests-umbrella.h"
+
+  export *
+  module * { export * }
+}
