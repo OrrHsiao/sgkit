@@ -6,13 +6,7 @@
 //
 
 #import <UIKit/UIKit.h>
-
-/// 步进器主题
-typedef NS_ENUM(NSInteger, SGStepperTheme) {
-    SGStepperThemeDefault,      // 默认风格
-    SGStepperThemeRound,        // 圆角风格
-    SGStepperThemeSquare,       // 直角风格
-};
+#import "SGStepperConstDefine.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

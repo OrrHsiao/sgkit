@@ -1,0 +1,33 @@
+//
+//  SGStepperButton.h
+//  SGKit
+//
+//  Created by 萧傲 on 2023/8/10.
+//
+
+#import <UIKit/UIKit.h>
+#import "SGStepperConstDefine.h"
+#import "SGStepperProtocolDefine.h"
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface SGStepperButton : UIView <SGStepperButtonProtocol>
+
+/// 设置步进器标题字体大小,默认值见SGStepDefaultTheme
+@property (nonatomic, strong, nonnull) UIFont *titleFont;
+
+/// 设置步进器标题字体颜色,默认值见SGStepDefaultTheme
+@property (nonatomic, strong, nonnull) UIColor *titleColor;
+
+/// 背景颜色,默认值见SGStepDefaultTheme
+@property (nonatomic, strong, nonnull) UIColor *backgroundColor;
+
+/// 初始化方法,根据类型及主题初始化步进器按钮
+/// - Parameters:
+///   - type: 按钮类型
+///   - theme: 步进器主题
+- (instancetype)initWithType:(SGStepperButtonType)type theme:(SGStepperTheme)theme;
+
+@end
+
+NS_ASSUME_NONNULL_END
