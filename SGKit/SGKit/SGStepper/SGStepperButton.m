@@ -41,12 +41,12 @@
 ///   - type: 按钮类型
 ///   - theme: 步进器主题
 - (instancetype)initWithType:(SGStepperButtonType)type theme:(SGStepperTheme)theme {
-    self = [super initWithFrame:CGRectZero];
+    self = [super init];
     if (self) {
         self.type = type;
         self.theme = theme;
         [self initViews];
-        [self configViewStyle];
+        [self initDefaultTheme];
     }
     return self;
 }
@@ -57,10 +57,11 @@
     [self addSubview:self.button];
 }
 
-/// 配置视图样式
-- (void)configViewStyle {
+/// 初始化默认样式
+- (void)initDefaultTheme {
     self.titleFont = [SGStepperDefaultTheme stepperButtonTitleFont];
     self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
+    self.backgroundColor = [SGStepperDefaultTheme stepperButtonDefaultBackgroundColorWithTheme:self.theme];
     NSString *title = nil;
     switch (self.type) {
         case SGStepperButtonTypeIncrease:
@@ -73,7 +74,6 @@
             break;
     }
     [self.button setTitle:title forState:UIControlStateNormal];
-    self.backgroundColor = [SGStepperDefaultTheme stepperButtonDefaultBackgroundColorWithTheme:self.theme];
 }
 
 - (void)layoutSubviews {

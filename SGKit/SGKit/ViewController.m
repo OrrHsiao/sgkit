@@ -8,6 +8,7 @@
 #import "ViewController.h"
 #import <Masonry/Masonry.h>
 #import "DemoTableViewCell.h"
+#import "SGStepperButton.h"
 
 static NSString *cellId = @"demoCellId";
 
