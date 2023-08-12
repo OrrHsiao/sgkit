@@ -16,7 +16,10 @@ NS_ASSUME_NONNULL_BEGIN
 /// 步进按钮默认标题颜色,默认为黑色
 + (nonnull UIColor *)stepperButtonTitleColor;
 
-/// 步进按钮默认标题字体大小,默认为15
+/// 步进按钮标题禁用时颜色:(191,191,191)
++ (nonnull UIColor *)stepperButtonTitleDisabledColor;
+
+/// 步进按钮默认标题字体大小,默认为17
 + (nonnull UIFont *)stepperButtonTitleFont;
 
 /// 步进按钮默认背景色,默认:(247,247,247) 圆角:(247,247,247) 边框:白色
@@ -29,7 +32,7 @@ NS_ASSUME_NONNULL_BEGIN
 + (CGFloat)stepperBoardWidth;
 
 /// 步进器默认背景色,默认为白色
-+ (nonnull UIColor *)stepperBackgroundColor;
+//+ (nonnull UIColor *)stepperBackgroundColor;
 
 /// 步进按钮默认标题颜色,默认为黑色
 + (nonnull UIColor *)stepperInputViewTitleColor;
@@ -39,6 +42,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 步进按钮默认背景色,默认:(247,247,247) 圆角:白色 边框:白色
 + (nonnull UIColor *)stepperInputViewDefaultBackgroundColorWithTheme:(SGStepperTheme)theme;
+
+/// 圆角值:默认为3
++ (CGFloat)stepperCornerRadius;
 
 @end
 

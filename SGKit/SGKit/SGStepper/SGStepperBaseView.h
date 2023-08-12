@@ -1,0 +1,32 @@
+//
+//  SGStepperBaseView.h
+//  SGKit
+//
+//  Created by 萧傲 on 2023/8/12.
+//
+
+#import <UIKit/UIKit.h>
+#import "SGStepperConstDefine.h"
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface SGStepperBaseView : UIView
+
+///// 主题
+//@property (nonatomic, assign) SGStepperTheme theme;
+//
+///// 是否禁用按钮,默认为NO
+//@property (nonatomic, assign) BOOL disabled;
+//
+///// 是否只读,默认为NO
+//@property (nonatomic, assign) BOOL readonly;
+//
+///// 设置步进器标题字体大小,默认值见SGStepDefaultTheme
+//@property (nonatomic, strong, nonnull) UIFont *titleFont;
+//
+///// 设置步进器标题字体颜色,默认值见SGStepDefaultTheme
+//@property (nonatomic, strong, nonnull) UIColor *titleColor;
+
+@end
+
+NS_ASSUME_NONNULL_END

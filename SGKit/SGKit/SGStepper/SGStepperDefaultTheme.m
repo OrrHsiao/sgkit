@@ -14,9 +14,14 @@
     return [UIColor blackColor];
 }
 
-/// 步进按钮默认标题字体大小:15
+/// 步进按钮标题禁用时颜色:(191,191,191)
++ (nonnull UIColor *)stepperButtonTitleDisabledColor {
+    return [UIColor colorWithRed:191/255.f green:191/255.f blue:191/255.f alpha:1];
+}
+
+/// 步进按钮默认标题字体大小:17
 + (nonnull UIFont *)stepperButtonTitleFont {
-    return [UIFont systemFontOfSize:15];
+    return [UIFont systemFontOfSize:17];
 }
 
 /// 步进按钮默认背景色:默认:(247,247,247) 圆角:(247,247,247) 边框:白色
@@ -82,6 +87,11 @@
             break;
     }
     return color;
+}
+
+/// 圆角值:默认为3
++ (CGFloat)stepperCornerRadius {
+    return 3;
 }
 
 @end

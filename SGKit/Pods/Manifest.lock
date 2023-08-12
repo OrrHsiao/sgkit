@@ -1,16 +1,20 @@
 PODS:
+  - IQKeyboardManager (6.5.10)
   - Masonry (1.1.0)
 
 DEPENDENCIES:
+  - IQKeyboardManager
   - Masonry
 
 SPEC REPOS:
   trunk:
+    - IQKeyboardManager
     - Masonry
 
 SPEC CHECKSUMS:
+  IQKeyboardManager: 45a1fa55c1a5b02c61ac0fd7fd5b62bb4ad20d97
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
 
-PODFILE CHECKSUM: 420838c990089d64811b19121f27a25320cfc7e0
+PODFILE CHECKSUM: c209f70a01b41accba233be6df2f4812fe8efbd0
 
 COCOAPODS: 1.12.1

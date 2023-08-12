@@ -11,7 +11,7 @@
 /// 步进器主题
 typedef NS_ENUM(NSInteger, SGStepperTheme) {
     /// 默认风格
-    SGStepperThemeDefault,
+    SGStepperThemeDefault = 0,
     /// 圆角风格
     SGStepperThemeRound,
     /// 边框风格

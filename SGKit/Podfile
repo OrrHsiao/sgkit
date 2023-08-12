@@ -6,7 +6,10 @@ target 'SGKit' do
   use_frameworks!
 
   # Pods for SGKit
-  pod 'Masonry' 
+  # 布局
+  pod 'Masonry'
+  # 键盘管理
+  pod 'IQKeyboardManager'
 
   target 'SGKitTests' do
     inherit! :search_paths

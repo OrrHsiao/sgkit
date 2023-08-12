@@ -10,19 +10,16 @@
 #import "SGStepperDefaultTheme.h"
 
 @interface SGStepperButton ()
-//{
-//    UIFont *_titleFont;
-//    UIColor *_titleColor;
-//}
-
-/// 按钮
-@property (nonatomic, strong, nonnull) UIButton *button;
+{
+    UIFont *_titleFont;
+    UIColor *_titleColor;
+    SGStepperTheme _theme;
+    BOOL _disabled;
+    BOOL _readonly;
+}
 
 /// 按钮类型
 @property (nonatomic, assign) SGStepperButtonType type;
-
-/// 主题
-@property (nonatomic, assign) SGStepperTheme theme;
 
 @end
 
@@ -43,9 +40,9 @@
 - (instancetype)initWithType:(SGStepperButtonType)type theme:(SGStepperTheme)theme {
     self = [super init];
     if (self) {
-        self.type = type;
-        self.theme = theme;
         [self initViews];
+        _type = type;
+        _theme = theme;
         [self initDefaultTheme];
     }
     return self;
@@ -60,7 +57,7 @@
 /// 初始化默认样式
 - (void)initDefaultTheme {
     self.titleFont = [SGStepperDefaultTheme stepperButtonTitleFont];
-    self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
+//    self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
     self.backgroundColor = [SGStepperDefaultTheme stepperButtonDefaultBackgroundColorWithTheme:self.theme];
     NSString *title = nil;
     switch (self.type) {
@@ -74,6 +71,32 @@
             break;
     }
     [self.button setTitle:title forState:UIControlStateNormal];
+    self.disabled = NO;
+    [self refreshTheme];
+}
+
+/// 更新主题:会更新背景色及圆角
+- (void)refreshTheme {
+    //更新背景色
+    self.backgroundColor = [SGStepperDefaultTheme stepperButtonDefaultBackgroundColorWithTheme:self.theme];
+    //更新圆角
+    [self setNeedsLayout];
+    [self layoutIfNeeded];
+}
+
+/// 更新禁用状态,更新按钮可用性及按钮标题颜色
+- (void)refreshDisabledState {
+    self.readonly = self.disabled;
+    if (!self.disabled) {
+        self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
+    }else{
+        self.titleColor = [SGStepperDefaultTheme stepperButtonTitleDisabledColor];
+    }
+}
+
+/// 更新只读状态,更新按钮可用性
+- (void)refreshReadonlyState {
+    self.userInteractionEnabled = !self.readonly;
 }
 
 - (void)layoutSubviews {
@@ -81,6 +104,17 @@
     [self.button mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.right.top.bottom.offset(0);
     }];
+    switch (self.theme) {
+        case SGStepperThemeRound:
+            self.clipsToBounds = YES;
+            self.layer.cornerRadius = self.frame.size.height/2.0;
+            break;
+            
+        default:
+            self.clipsToBounds = NO;
+            self.layer.cornerRadius = 0;
+            break;
+    }
 }
 
 #pragma mark - Setter And Getter
@@ -115,6 +149,21 @@
 
 - (void)setBackgroundColor:(UIColor *)backgroundColor {
     [self.button setBackgroundColor:backgroundColor];
+}
+
+- (void)setTheme:(SGStepperTheme)theme {
+    _theme = theme;
+    [self refreshTheme];
+}
+
+- (void)setDisabled:(BOOL)disabled {
+    _disabled = disabled;
+    [self refreshDisabledState];
+}
+
+- (void)setReadonly:(BOOL)readonly {
+    _readonly = readonly;
+    [self refreshReadonlyState];
 }
 
 @end

@@ -24,13 +24,31 @@ NS_ASSUME_NONNULL_BEGIN
 /// 格式化到小数点后固定位数，设置为 0 表示格式化到整数,默认值:0
 @property (nonatomic ,assign) NSInteger digits;
 
-/// 是否禁用步进器,默认值:NO
-@property (nonatomic ,assign) BOOL disabled;
+/// 步进器只读状态,默认值:NO,会同时控制inputReadonly/increaseReadonly/decreaseReadonly属性
+@property (nonatomic ,assign) BOOL readonly;
 
 /// 输入框只读状态,默认值:NO
 @property (nonatomic ,assign) BOOL inputReadonly;
 
-/// 最大值,默认值:Infinity
+/// +号按钮只读状态,默认值:NO
+@property (nonatomic ,assign) BOOL increaseReadonly;
+
+/// -号按钮只读状态,默认值:NO
+@property (nonatomic ,assign) BOOL decreaseReadonly;
+
+/// 是否禁用步进器,默认值:NO,会同时控制decreaseDisabled/increaseDisabled/inputDisabled/readonly属性
+@property (nonatomic ,assign) BOOL disabled;
+
+/// 是否禁用步进器-号按钮
+@property (nonatomic ,assign) BOOL decreaseDisabled;
+
+/// 是否禁用步进器+号按钮
+@property (nonatomic ,assign) BOOL increaseDisabled;
+
+/// 是否禁用输入框,默认值:NO
+@property (nonatomic ,assign) BOOL inputDisabled;
+
+/// 最大值,默认值:DBL_MAX
 @property (nonatomic ,assign) double max;
 
 /// 最小值,默认值:1
@@ -42,11 +60,18 @@ NS_ASSUME_NONNULL_BEGIN
 /// 递增/减值, 默认值:1
 @property (nonatomic ,assign) double step;
 
-/// 边框风格,默认值:default
+/// 主题风格,默认值:default
 @property (nonatomic ,assign) SGStepperTheme theme;
 
 /// 格式化内部值（优先级最高）,(innerValue: number) => number | Promise<number>暂未确认用代理还是block实现
 //formatter;
+
+/// 初始化方法
+/// - Parameter theme: 步进器主题
+- (instancetype)initWithTheme:(SGStepperTheme)theme;
+
+/// 恢复默认设置
+- (void)resetToDefault;
 
 @end
 

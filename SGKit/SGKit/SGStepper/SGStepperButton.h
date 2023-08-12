@@ -13,6 +13,15 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface SGStepperButton : UIView <SGStepperButtonProtocol>
 
+/// 主题
+@property (nonatomic, assign) SGStepperTheme theme;
+
+/// 是否禁用按钮,默认为NO
+@property (nonatomic, assign) BOOL disabled;
+
+/// 是否只读,默认为NO
+@property (nonatomic, assign) BOOL readonly;
+
 /// 设置步进器标题字体大小,默认值见SGStepDefaultTheme
 @property (nonatomic, strong, nonnull) UIFont *titleFont;
 
@@ -21,6 +30,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 背景颜色,默认值见SGStepDefaultTheme
 @property (nonatomic, strong, nonnull) UIColor *backgroundColor;
+
+/// 按钮
+@property (nonatomic, strong, nonnull) UIButton *button;
 
 /// 初始化方法,根据类型及主题初始化步进器按钮
 /// - Parameters:

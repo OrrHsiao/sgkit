@@ -14,8 +14,13 @@ static CGFloat SGStepperInputViewMargin = 3;
 
 @interface SGStepperInputView()
 
-/// 主题
-@property (nonatomic, assign) SGStepperTheme theme;
+{
+    UIFont *_titleFont;
+    UIColor *_titleColor;
+    SGStepperTheme _theme;
+    BOOL _disabled;
+    BOOL _readonly;
+}
 
 /// 输入框
 @property (nonatomic, strong, nonnull) UITextField *textFiled;
@@ -55,7 +60,31 @@ static CGFloat SGStepperInputViewMargin = 3;
 - (void)initDefaultTheme {
     self.titleFont = [SGStepperDefaultTheme stepperInputViewTitleFont];
     self.titleColor = [SGStepperDefaultTheme stepperInputViewTitleColor];
+    [self refreshTheme];
+}
+
+/// 更新主题
+- (void)refreshTheme {
     self.backgroundColor = [SGStepperDefaultTheme stepperInputViewDefaultBackgroundColorWithTheme:self.theme];
+}
+
+/// 更新禁用状态,更新按钮可用性及按钮标题颜色
+- (void)refreshDisabledState {
+    self.readonly = self.disabled;
+    if (self.disabled == NO) {
+        self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
+    }else{
+        self.titleColor = [SGStepperDefaultTheme stepperButtonTitleDisabledColor];
+    }
+}
+
+/// 更新只读状态,更新按钮可用性
+- (void)refreshReadOnlyState {
+    self.userInteractionEnabled = !self.readonly;
+    if (self.disabled == YES) {
+        //收回键盘
+        [self.textFiled resignFirstResponder];
+    }
 }
 
 - (void)layoutSubviews {
@@ -81,6 +110,26 @@ static CGFloat SGStepperInputViewMargin = 3;
 
 - (void)setTitleColor:(UIColor *)titleColor {
     self.textFiled.textColor = titleColor;
+}
+
+- (void)setTheme:(SGStepperTheme)theme {
+    _theme = theme;
+    [self refreshTheme];
+}
+
+- (void)setDisabled:(BOOL)disabled {
+    _disabled = disabled;
+    [self refreshDisabledState];
+}
+
+- (void)setReadonly:(BOOL)readonly {
+    _readonly = readonly;
+    [self refreshReadOnlyState];
+}
+
+- (void)setValue:(NSString *)value {
+    _value = value;
+    self.textFiled.text = value;
 }
 
 @end

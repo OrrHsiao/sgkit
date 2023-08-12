@@ -35,6 +35,19 @@ static NSString *cellId = @"demoCellId";
 
 - (void)initViews {
     [self.view addSubview:self.tableView];
+    
+//    SGStepperButton *btn = [[SGStepperButton alloc] initWithType:SGStepperButtonTypeIncrease theme:SGStepperThemeDefault];
+//    [self.view addSubview:btn];
+//    [btn.button addTarget:self action:@selector(click) forControlEvents:UIControlEventTouchUpInside];
+//    [btn mas_makeConstraints:^(MASConstraintMaker *make) {
+//            make.left.top.offset(50);
+//            make.width.height.offset(50);
+//    }];
+//    btn.readonly = YES;
+}
+
+- (void)click {
+    NSLog(@"111");
 }
 
 - (void)viewDidLayoutSubviews {
@@ -45,18 +58,92 @@ static NSString *cellId = @"demoCellId";
     }];
 }
 
+/// 配置每个步进器的样式
+/// - Parameters:
+///   - cell: <#cell description#>
+///   - indexPath: <#indexPath description#>
+- (void)configStepperWithCell:(DemoTableViewCell *)cell indexPath:(nonnull NSIndexPath *)indexPath {
+    cell.textLabel.text = self.cellTitleArray[indexPath.section][indexPath.row];
+    //恢复stepper到默认
+    [cell.stepper resetToDefault];
+    switch (indexPath.section) {
+        case 0:
+            cell.stepper.theme = SGStepperThemeDefault;
+            if (indexPath.row == 0) {
+                //单边禁用
+                cell.stepper.decreaseDisabled = YES;
+            }else if (indexPath.row == 1) {
+                //可用状态
+            }else if (indexPath.row == 2) {
+                //禁用状态
+                cell.stepper.disabled = YES;
+            }
+            break;
+        case 1:
+            cell.stepper.theme = SGStepperThemeDefault;
+            if (indexPath.row == 0) {
+                //设置最大最小值
+                cell.stepper.max = 3;
+                cell.stepper.min = 1;
+            }
+            break;
+        case 2:
+            cell.stepper.theme = SGStepperThemeDefault;
+            if (indexPath.row == 0) {
+                //设置小数点
+                cell.stepper.digits = 3;
+            }
+            break;
+        case 3:
+            cell.stepper.theme = SGStepperThemeDefault;
+            if (indexPath.row == 0) {
+                //自定义步长
+                cell.stepper.step = 2.2;
+            }
+            break;
+        case 4:
+            cell.stepper.theme = SGStepperThemeDefault;
+            if (indexPath.row == 0) {
+                //只读
+                cell.stepper.readonly = YES;
+            }
+            break;
+        case 5:
+            //边框风格
+            cell.stepper.theme = SGStepperThemeSquare;
+            if (indexPath.row == 0) {
+                //右边禁用
+                cell.stepper.increaseDisabled = YES;
+            }
+            break;
+        case 6:
+            //圆角风格
+            cell.stepper.theme = SGStepperThemeRound;
+            if (indexPath.row == 0) {
+                //右边禁用
+                cell.stepper.decreaseDisabled = YES;
+            }
+            break;
+            
+        default:
+            break;
+    }
+}
+
 #pragma mark - UITableViewDataSource And Delegate
 - (nonnull UITableViewCell *)tableView:(nonnull UITableView *)tableView cellForRowAtIndexPath:(nonnull NSIndexPath *)indexPath {
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
+    DemoTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
     if (!cell) {
         cell = [[DemoTableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellId];
     }
     cell.textLabel.text = self.cellTitleArray[indexPath.section][indexPath.row];
+    [self configStepperWithCell:cell indexPath:indexPath];
     return cell;
 }
 
 - (NSInteger)tableView:(nonnull UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 1;
+    NSArray *childTitleArr = self.cellTitleArray[section];
+    return childTitleArr.count;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {

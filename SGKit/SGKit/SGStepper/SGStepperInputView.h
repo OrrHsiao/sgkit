@@ -12,6 +12,18 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface SGStepperInputView : UIView
 
+/// 主题
+@property (nonatomic, assign) SGStepperTheme theme;
+
+/// 是否禁用键盘输入,默认为NO,会同步修改按钮颜色
+@property (nonatomic, assign) BOOL disabled;
+
+/// 是否只读,默认为否
+@property (nonatomic, assign) BOOL readonly;
+
+/// 值
+@property (nonatomic, copy) NSString *value;
+
 /// 设置步进器值标题字体大小,默认值见SGStepDefaultTheme
 @property (nonatomic, strong, nonnull) UIFont *titleFont;
 
