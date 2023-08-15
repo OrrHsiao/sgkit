@@ -12,8 +12,7 @@
 /// textFiled与父视图边距
 static CGFloat SGStepperInputViewMargin = 3;
 
-@interface SGStepperInputView()
-
+@interface SGStepperInputView() <UITextFieldDelegate>
 {
     UIFont *_titleFont;
     UIColor *_titleColor;
@@ -94,12 +93,21 @@ static CGFloat SGStepperInputViewMargin = 3;
     }];
 }
 
+#pragma mark - UITextFieldDelegate
+- (BOOL)textFieldShouldEndEditing:(UITextField *)textField {
+    if (self.delegate && [self.delegate respondsToSelector:@selector(valueShouldEndEditing:)]) {
+        return [self.delegate valueShouldEndEditing:textField.text];
+    }
+    return YES;
+}
+
 #pragma mark - Setter And Getter
 - (UITextField *)textFiled {
     if (!_textFiled) {
         _textFiled = [[UITextField alloc] init];
         _textFiled.textAlignment = NSTextAlignmentCenter;
         _textFiled.keyboardType = UIKeyboardTypeDecimalPad;
+        _textFiled.delegate = self;
     }
     return _textFiled;
 }

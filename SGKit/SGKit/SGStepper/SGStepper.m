@@ -9,9 +9,12 @@
 #import "SGStepperButton.h"
 #import "SGStepperInputView.h"
 #import "SGStepperDefaultTheme.h"
+#import "SGStepperUtil.h"
+#import "SGStepperLogic.h"
+
 #import <Masonry/Masonry.h>
 
-@interface SGStepper ()
+@interface SGStepper ()<SGStepperValueEditDelegate>
 
 /// +号按钮
 @property (nonatomic, strong, nonnull)SGStepperButton *increaseButton;
@@ -55,13 +58,13 @@
 - (void)resetToDefault {
     self.defaultValue = 1;
     self.allowEmpty = NO;
-    self.digits = 0;
+    self.digits = 2;
     self.disabled = NO;
     self.readonly = NO;
     self.max = DBL_MAX;
     self.min = 1;
     self.equalLimitDisabled = NO;
-    self.step = 1;
+    self.step = 0.05;
     self.theme = _theme;
     self.value = self.defaultValue;
 }
@@ -150,11 +153,22 @@
 /// 点击+号按钮
 - (void)clickIncreaseButton {
     NSLog(@"点击+号按钮");
+    _value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
+    [self updateDisplayValue];
 }
 
 /// 点击-号按钮
 - (void)clickDecreaseButton {
     NSLog(@"点击-号按钮");
+    _value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeeDecrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
+    [self updateDisplayValue];
+}
+
+/// 更新输入框显示的值
+- (void)updateDisplayValue {
+    NSDecimalNumber *dnValue = [SGStepperUtil notRounding:self.value afterPoint:self.digits];
+    NSLog(@"更新页面显示的值:%@", dnValue);
+    self.inputView.value = [NSString stringWithFormat:@"%@", dnValue];
 }
 
 #pragma mark - readonly
@@ -242,10 +256,30 @@
     self.readonly = self.disabled;
 }
 
+#pragma mark - SGStepperValueEditDelegate
+- (BOOL)valueShouldEndEditing:(NSString *)value {
+    //判断输入的内容是否有效
+    if (value == nil || [value isEqualToString:@""]) {
+        NSLog(@"输入框内容为空,赋默认值");
+        self.value = self.defaultValue;
+        return YES;
+    }
+    if ([SGStepperUtil isPureInteger:value]) {
+        NSLog(@"输入框内容为Integer");
+        return YES;
+    }else if ([SGStepperUtil isPureDouble:value]) {
+        NSLog(@"输入框内容为double");
+        return YES;
+    }else{
+        NSLog(@"输入框内容不是Integer也不是double");
+        return NO;
+    }
+}
+
 #pragma mark - Setter And Getter
 - (SGStepperButton *)increaseButton {
     if (!_increaseButton) {
-        _increaseButton = [[SGStepperButton alloc] initWithType:SGStepperButtonTypeIncrease theme:self.theme];
+        _increaseButton = [[SGStepperButton alloc] initWithType:SGStepperOpearateTypeIncrease theme:self.theme];
         [_increaseButton.button addTarget:self action:@selector(clickIncreaseButton) forControlEvents:UIControlEventTouchUpInside];
     }
     return _increaseButton;
@@ -253,7 +287,7 @@
 
 - (SGStepperButton *)decreaseButton {
     if (!_decreaseButton) {
-        _decreaseButton = [[SGStepperButton alloc] initWithType:SGStepperButtonTypeDecrease theme:self.theme];
+        _decreaseButton = [[SGStepperButton alloc] initWithType:SGStepperOpearateTypeeDecrease theme:self.theme];
         [_decreaseButton.button addTarget:self action:@selector(clickDecreaseButton) forControlEvents:UIControlEventTouchUpInside];
     }
     return _decreaseButton;
@@ -262,6 +296,7 @@
 - (SGStepperInputView *)inputView {
     if (!_inputView) {
         _inputView = [[SGStepperInputView alloc] initWithTheme:self.theme];
+        _inputView.delegate = self;
     }
     return _inputView;
 }
@@ -312,8 +347,8 @@
 }
 
 - (void)setValue:(double)value {
-    _value = value;
-    self.inputView.value = [NSString stringWithFormat:@"%.1f", value];
+    _value = [SGStepperLogic operateWithValue:value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:0];
+    [self updateDisplayValue];
 }
 
 @end

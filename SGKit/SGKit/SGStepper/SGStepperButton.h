@@ -38,7 +38,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// - Parameters:
 ///   - type: 按钮类型
 ///   - theme: 步进器主题
-- (instancetype)initWithType:(SGStepperButtonType)type theme:(SGStepperTheme)theme;
+- (instancetype)initWithType:(SGStepperOpearateType)type theme:(SGStepperTheme)theme;
 
 @end
 

@@ -18,12 +18,12 @@ typedef NS_ENUM(NSInteger, SGStepperTheme) {
     SGStepperThemeSquare,
 };
 
-/// 按钮类型
-typedef NS_ENUM (NSInteger, SGStepperButtonType) {
-    /// 加号按钮
-    SGStepperButtonTypeIncrease,
-    /// 减号按钮
-    SGStepperButtonTypeDecrease,
+/// 数据操作类型
+typedef NS_ENUM (NSInteger, SGStepperOpearateType) {
+    /// 增加
+    SGStepperOpearateTypeIncrease,
+    /// 减少
+    SGStepperOpearateTypeeDecrease,
 };
 
 #endif /* SGStepperConstDefine_h */

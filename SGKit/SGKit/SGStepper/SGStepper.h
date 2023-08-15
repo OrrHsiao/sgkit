@@ -22,7 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic ,assign) BOOL allowEmpty;
 
 /// 格式化到小数点后固定位数，设置为 0 表示格式化到整数,默认值:0
-@property (nonatomic ,assign) NSInteger digits;
+@property (nonatomic ,assign) short digits;
 
 /// 步进器只读状态,默认值:NO,会同时控制inputReadonly/increaseReadonly/decreaseReadonly属性
 @property (nonatomic ,assign) BOOL readonly;

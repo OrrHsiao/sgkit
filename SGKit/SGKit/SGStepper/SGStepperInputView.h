@@ -7,10 +7,14 @@
 
 #import <UIKit/UIKit.h>
 #import "SGStepperConstDefine.h"
+#import "SGStepperProtocolDefine.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface SGStepperInputView : UIView
+
+/// 代理
+@property (nonatomic, weak, nullable) id <SGStepperValueEditDelegate> delegate;
 
 /// 主题
 @property (nonatomic, assign) SGStepperTheme theme;

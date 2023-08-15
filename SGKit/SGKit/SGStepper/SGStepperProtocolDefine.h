@@ -15,7 +15,18 @@
 /// - Parameters:
 ///   - type: 按钮类型
 ///   - theme: 步进器主题
-- (instancetype)initWithType:(SGStepperButtonType)type theme:(SGStepperTheme)theme;
+- (nullable instancetype)initWithType:(SGStepperOpearateType)type theme:(SGStepperTheme)theme;
+
+@end
+
+/// 定义步进器编辑即将完成时调用的协议
+@protocol SGStepperValueEditDelegate <NSObject>
+
+@optional
+
+/// 即将结束编辑内容
+/// - Parameter value: 内容
+- (BOOL)valueShouldEndEditing:(nullable NSString *)value;
 
 @end
 

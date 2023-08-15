@@ -19,7 +19,7 @@
 }
 
 /// 按钮类型
-@property (nonatomic, assign) SGStepperButtonType type;
+@property (nonatomic, assign) SGStepperOpearateType type;
 
 @end
 
@@ -37,7 +37,7 @@
 /// - Parameters:
 ///   - type: 按钮类型
 ///   - theme: 步进器主题
-- (instancetype)initWithType:(SGStepperButtonType)type theme:(SGStepperTheme)theme {
+- (instancetype)initWithType:(SGStepperOpearateType)type theme:(SGStepperTheme)theme {
     self = [super init];
     if (self) {
         [self initViews];
@@ -61,10 +61,10 @@
     self.backgroundColor = [SGStepperDefaultTheme stepperButtonDefaultBackgroundColorWithTheme:self.theme];
     NSString *title = nil;
     switch (self.type) {
-        case SGStepperButtonTypeIncrease:
+        case SGStepperOpearateTypeIncrease:
             title = @"+";
             break;
-        case SGStepperButtonTypeDecrease:
+        case SGStepperOpearateTypeeDecrease:
             title = @"-";
             break;
         default:

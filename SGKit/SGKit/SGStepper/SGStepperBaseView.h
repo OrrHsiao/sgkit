@@ -27,6 +27,12 @@ NS_ASSUME_NONNULL_BEGIN
 ///// 设置步进器标题字体颜色,默认值见SGStepDefaultTheme
 //@property (nonatomic, strong, nonnull) UIColor *titleColor;
 
+/// 初始化方法,根据类型及主题初始化步进器按钮
+/// - Parameters:
+///   - type: 按钮类型
+///   - theme: 步进器主题
+- (instancetype)initWithType:(SGStepperOpearateType)type theme:(SGStepperTheme)theme;
+
 @end
 
 NS_ASSUME_NONNULL_END
