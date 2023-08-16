@@ -101,6 +101,12 @@ static CGFloat SGStepperInputViewMargin = 3;
     return YES;
 }
 
+- (void)textFieldDidEndEditing:(UITextField *)textField {
+    if (self.delegate && [self.delegate respondsToSelector:@selector(valueDidEndEditing:)]) {
+        [self.delegate valueDidEndEditing:textField.text];
+    }
+}
+
 #pragma mark - Setter And Getter
 - (UITextField *)textFiled {
     if (!_textFiled) {

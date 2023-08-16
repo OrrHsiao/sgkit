@@ -25,7 +25,7 @@
     return [scan scanDouble:&val] && [scan isAtEnd];
 }
 
-+ (NSDecimalNumber *)notRounding:(double)value afterPoint:(short)position {
++ (double)getRoundDownDoubleWithValue:(double)value afterPoint:(short)position {
     /*
      @param roundingMode 舍入方式,NSRoundPlain:四舍五入 NSRoundDown:只舍不入 NSRoundUp:只入不舍 NSRoundBankers:四舍六入, 中间值时, 取最近的,保持保留最后一位为偶数
      @param scale 小数点后舍入值的位数
@@ -46,33 +46,21 @@
 
     ouncesDecimal = [[NSDecimalNumber alloc] initWithDouble:value];
     roundedOunces = [ouncesDecimal decimalNumberByRoundingAccordingToBehavior:roundingBehavior];
-//    [NSString stringWithFormat:@"%@",roundedOunces];
-//    [roundedOunces doubleValue]
-    return roundedOunces;
+    return [roundedOunces doubleValue];
 }
 
-+ (nonnull NSString *)rounding:(nullable NSString *)value afterPoint:(short)position {
-    /*
-     @param roundingMode 舍入方式,NSRoundPlain:四舍五入 NSRoundDown:只舍不入 NSRoundUp:只入不舍 NSRoundBankers:四舍六入, 中间值时, 取最近的,保持保留最后一位为偶数
-     @param scale 小数点后舍入值的位数
-     @param exact 精度错误处理
-     @param overflow 溢出错误处理
-     @param underflow 下溢错误处理
-     @param divideByZero 除以0的错误处理
-     @return NSDecimalNumberHandler对象
-     */
-    NSDecimalNumberHandler* roundingBehavior = [NSDecimalNumberHandler decimalNumberHandlerWithRoundingMode:NSRoundPlain
-                                                                                                      scale:position
-                                                                                           raiseOnExactness:NO
-                                                                                            raiseOnOverflow:NO
-                                                                                           raiseOnUnderflow:NO
-                                                                                        raiseOnDivideByZero:NO];
-    NSDecimalNumber *ouncesDecimal;
-    NSDecimalNumber *roundedOunces;
-
-    ouncesDecimal = [[NSDecimalNumber alloc] initWithString:value];
-    roundedOunces = [ouncesDecimal decimalNumberByRoundingAccordingToBehavior:roundingBehavior];
-    return [NSString stringWithFormat:@"%@",roundedOunces];
++ (nullable NSString *)getRoundDownStringWithValue:(double)value afterPoint:(short)position {
+    NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
+    //小数形式
+    formatter.numberStyle = NSNumberFormatterDecimalStyle;
+    //只舍不入
+    formatter.roundingMode = NSNumberFormatterRoundDown;
+    //保留的最大小数位数
+    formatter.minimumFractionDigits = position;
+    //保留的最小小数位数
+    formatter.maximumFractionDigits = position;
+    NSString *strValue = [formatter stringFromNumber:[NSNumber numberWithDouble:value]];
+    return strValue;;
 }
 
 @end

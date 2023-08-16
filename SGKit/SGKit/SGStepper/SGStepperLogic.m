@@ -37,15 +37,23 @@
             currentValue = min;
         }
     }else{
-        //不允许等于极限值,当值处于极限值区间外时,取原始值
+        //不允许等于极限值,当值处于极限值区间外时,取原始值,如果原始值也处于极限值区间外,取默认值
         if (currentValue > max) {
-            currentValue = value;
+            if (value > max || value < min)  {
+                currentValue = defaultValue;
+            }else{
+                currentValue = value;
+            }
         }else if (currentValue < min) {
-            currentValue = value;
+            if (value > max || value < min)  {
+                currentValue = defaultValue;
+            }else{
+                currentValue = value;
+            }
         }
     }
     //处理小数位数,不四舍五入,以避免四舍五入后值可能变大,导致超过极限值的问题
-    resultValue = [[SGStepperUtil notRounding:currentValue afterPoint:digits] doubleValue];
+    resultValue = [SGStepperUtil getRoundDownDoubleWithValue:currentValue afterPoint:digits];
     return resultValue;
 }
 

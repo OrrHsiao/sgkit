@@ -7,6 +7,7 @@
 
 #ifndef SGStepperProtocolDefine_h
 #define SGStepperProtocolDefine_h
+@class SGStepper;
 
 /// 定义了SGStepButton遵循的协议
 @protocol SGStepperButtonProtocol <NSObject>
@@ -27,6 +28,23 @@
 /// 即将结束编辑内容
 /// - Parameter value: 内容
 - (BOOL)valueShouldEndEditing:(nullable NSString *)value;
+
+/// 结束编辑内容
+/// - Parameter value: 内容
+- (void)valueDidEndEditing:(nullable NSString *)value;
+
+@end
+
+/// 外部格式化器代理
+@protocol SGStepperValueFormatterDelegate <NSObject>
+
+@optional
+
+/// 步进器格式化器,步进器会在将要显示值前调用该代理方法,如果外部实现了该代理方法,步进器会显示该方法返回的值
+/// - Parameters:
+///   - stepper: 步进器对象
+///   - value: 步进器当前值
+- (nullable NSString *)stepper:(nonnull SGStepper *)stepper formatValue:(double)value;
 
 @end
 

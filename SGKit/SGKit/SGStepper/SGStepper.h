@@ -7,6 +7,7 @@
 
 #import <UIKit/UIKit.h>
 #import "SGStepperConstDefine.h"
+#import "SGStepperProtocolDefine.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -63,8 +64,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// 主题风格,默认值:default
 @property (nonatomic ,assign) SGStepperTheme theme;
 
-/// 格式化内部值（优先级最高）,(innerValue: number) => number | Promise<number>暂未确认用代理还是block实现
-//formatter;
+/// 格式化器代理
+@property (nonatomic, weak, nullable)id <SGStepperValueFormatterDelegate> formatterDelegate;
 
 /// 初始化方法
 /// - Parameter theme: 步进器主题

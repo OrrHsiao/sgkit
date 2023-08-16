@@ -58,13 +58,13 @@
 - (void)resetToDefault {
     self.defaultValue = 1;
     self.allowEmpty = NO;
-    self.digits = 2;
+    self.digits = 0;
     self.disabled = NO;
     self.readonly = NO;
     self.max = DBL_MAX;
     self.min = 1;
     self.equalLimitDisabled = NO;
-    self.step = 0.05;
+    self.step = 1;
     self.theme = _theme;
     self.value = self.defaultValue;
 }
@@ -166,9 +166,16 @@
 
 /// 更新输入框显示的值
 - (void)updateDisplayValue {
-    NSDecimalNumber *dnValue = [SGStepperUtil notRounding:self.value afterPoint:self.digits];
-    NSLog(@"更新页面显示的值:%@", dnValue);
-    self.inputView.value = [NSString stringWithFormat:@"%@", dnValue];
+    //如果外部实现了格式化器代理,则显示代理方法返回的值,否则显示内部格式化的值
+    NSString *stringValue;
+    if (self.formatterDelegate && [self.formatterDelegate respondsToSelector:@selector(stepper:formatValue:)]) {
+        stringValue = [self.formatterDelegate stepper:self formatValue:self.value];
+    }else{
+        
+        stringValue = [SGStepperUtil getRoundDownStringWithValue:self.value afterPoint:self.digits];
+    }
+    NSLog(@"更新页面显示的值:%@", stringValue);
+    self.inputView.value = stringValue;
 }
 
 #pragma mark - readonly
@@ -260,8 +267,7 @@
 - (BOOL)valueShouldEndEditing:(NSString *)value {
     //判断输入的内容是否有效
     if (value == nil || [value isEqualToString:@""]) {
-        NSLog(@"输入框内容为空,赋默认值");
-        self.value = self.defaultValue;
+        NSLog(@"输入框内容为空");
         return YES;
     }
     if ([SGStepperUtil isPureInteger:value]) {
@@ -274,6 +280,14 @@
         NSLog(@"输入框内容不是Integer也不是double");
         return NO;
     }
+}
+
+- (void)valueDidEndEditing:(NSString *)value {
+    //如果是空值,则将value设置为默认值
+    if (!value || [value isEqualToString:@""]) {
+        _value = _defaultValue;
+    }
+    self.value = [value doubleValue];
 }
 
 #pragma mark - Setter And Getter
@@ -347,7 +361,20 @@
 }
 
 - (void)setValue:(double)value {
+    //直接设置值时,也调用一下运算逻辑去处理最大最小值相关的逻辑
     _value = [SGStepperLogic operateWithValue:value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:0];
+    [self updateDisplayValue];
+}
+
+- (void)setDigits:(short)digits {
+    _digits = digits;
+    //刷新一下显示的样式
+    [self updateDisplayValue];
+}
+
+- (void)setFormatterDelegate:(id<SGStepperValueFormatterDelegate>)formatterDelegate {
+    _formatterDelegate = formatterDelegate;
+    //刷新一下显示的样式
     [self updateDisplayValue];
 }
 

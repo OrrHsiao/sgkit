@@ -9,10 +9,11 @@
 #import <Masonry/Masonry.h>
 #import "DemoTableViewCell.h"
 #import "SGStepperButton.h"
+#import "SGStepperUtil.h"
 
 static NSString *cellId = @"demoCellId";
 
-@interface ViewController ()<UITableViewDataSource, UITableViewDelegate>
+@interface ViewController ()<UITableViewDataSource, UITableViewDelegate, SGStepperValueFormatterDelegate>
 
 /// 列表视图
 @property (nonatomic, strong, nonnull) UITableView *tableView;
@@ -83,22 +84,24 @@ static NSString *cellId = @"demoCellId";
             cell.stepper.theme = SGStepperThemeDefault;
             if (indexPath.row == 0) {
                 //设置最大最小值
-                cell.stepper.max = 3;
+                cell.stepper.max = 8;
                 cell.stepper.min = 1;
+                cell.stepper.step = 2;
+                cell.stepper.equalLimitDisabled = NO;
             }
             break;
         case 2:
             cell.stepper.theme = SGStepperThemeDefault;
             if (indexPath.row == 0) {
                 //设置小数点
-                cell.stepper.digits = 3;
+                cell.stepper.digits = 2;
             }
             break;
         case 3:
             cell.stepper.theme = SGStepperThemeDefault;
             if (indexPath.row == 0) {
                 //自定义步长
-                cell.stepper.step = 2.2;
+                cell.stepper.step = 2;
             }
             break;
         case 4:
@@ -123,6 +126,10 @@ static NSString *cellId = @"demoCellId";
                 //右边禁用
                 cell.stepper.decreaseDisabled = YES;
             }
+            break;
+        case 7:
+            //自定义格式化器
+            cell.stepper.formatterDelegate = self;
             break;
             
         default:
@@ -166,6 +173,11 @@ static NSString *cellId = @"demoCellId";
     return 0;
 }
 
+#pragma mark - SGStepperValueFormatterDelegate
+- (nullable NSString *)stepper:(nonnull SGStepper *)stepper formatValue:(double)value {
+    return [NSString stringWithFormat:@"$%.1f", value];
+}
+
 #pragma mark - Setter And Getter
 - (UITableView *)tableView {
     if (!_tableView) {
@@ -189,6 +201,7 @@ static NSString *cellId = @"demoCellId";
             @"只读（只读状态没有光标显示）",
             @"显示边框",
             @"圆角风格",
+            @"自定义格式化器"
         ];
     }
     return _sectionTitleArray;
@@ -219,6 +232,9 @@ static NSString *cellId = @"demoCellId";
             ],
             @[
                 @"圆角风格",
+            ],
+            @[
+                @"自定义格式化器"
             ],
         ];
     }

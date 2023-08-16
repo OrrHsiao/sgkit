@@ -20,7 +20,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// - Parameter string: 字符串
 + (BOOL)isPureDouble:(nullable NSString *)string;
 
-+ (NSDecimalNumber *)notRounding:(double)value afterPoint:(short)position;
++ (double)getRoundDownDoubleWithValue:(double)value afterPoint:(short)position;
+
++ (nullable NSString *)getRoundDownStringWithValue:(double)value afterPoint:(short)position;
 
 @end
 

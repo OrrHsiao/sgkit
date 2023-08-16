@@ -39,7 +39,7 @@
     [super layoutSubviews];
     [self.stepper mas_makeConstraints:^(MASConstraintMaker *make) {
         make.right.offset(-14);
-        make.width.offset(100);
+        make.width.offset(110);
         make.height.offset(30);
         make.centerY.equalTo(self.contentView.mas_centerY);
     }];
