@@ -40,14 +40,14 @@ NS_ASSUME_NONNULL_BEGIN
 /// 是否禁用步进器,默认值:NO,会同时控制decreaseDisabled/increaseDisabled/inputDisabled/readonly属性
 @property (nonatomic, assign) BOOL disabled;
 
-/// 是否禁用步进器-号按钮
-@property (nonatomic, assign) BOOL decreaseDisabled;
-
-/// 是否禁用步进器+号按钮
-@property (nonatomic, assign) BOOL increaseDisabled;
-
 /// 是否禁用输入框,默认值:NO
 @property (nonatomic, assign) BOOL inputDisabled;
+
+/// 是否禁用步进器+号按钮,默认值:NO
+@property (nonatomic, assign) BOOL increaseDisabled;
+
+/// 是否禁用步进器-号按钮,默认值:NO
+@property (nonatomic, assign) BOOL decreaseDisabled;
 
 /// 最大值,默认值:DBL_MAX
 @property (nonatomic, assign) double max;
@@ -55,10 +55,10 @@ NS_ASSUME_NONNULL_BEGIN
 /// 最小值,默认值:1
 @property (nonatomic, assign) double min;
 
-/// 是否允许操作大于/小于极限值时，操作结果等于极限值
+/// 是否允许操作大于/小于极限值时，操作结果等于极限值,默认值:NO
 @property (nonatomic, assign) BOOL equalLimitDisabled;
 
-/// 递增/减值, 默认值:1
+/// 步长, 默认值:1
 @property (nonatomic, assign) double step;
 
 /// 主题风格,默认值:default

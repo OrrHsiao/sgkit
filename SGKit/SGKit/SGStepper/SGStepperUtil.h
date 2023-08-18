@@ -33,6 +33,20 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - position: 格式化后的double(字符串类型)
 + (nullable NSString *)formatterDoubleInRoundDownMode:(double)value afterPoint:(short)position;
 
+/// 加法运算
+/// - Parameters:
+///   - number: 值1
+///   - anotherNumber: 值2
+///   - return 结果
+- (nonnull NSNumber *)addOperationWithNumber:(nonnull NSNumber *)number anNumber:(nonnull NSNumber *)anotherNumber;
+
+/// 减法运算
+/// - Parameters:
+///   - number: 被减数
+///   - anotherNumber: 减数
+///   - return 结果
+- (nonnull NSNumber *)subtractOperationWithDecimalNumber:(nonnull NSNumber *)number anOtherDecimalNumber:(nonnull NSNumber *)anotherNumber;
+
 @end
 
 NS_ASSUME_NONNULL_END

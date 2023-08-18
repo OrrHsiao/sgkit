@@ -72,5 +72,29 @@
     return strValue;;
 }
 
+/// 加法运算
+/// - Parameters:
+///   - number: 值1
+///   - anotherNumber: 值2
+///   - return 结果
+- (nonnull NSNumber *)addOperationWithNumber:(nonnull NSNumber *)number anNumber:(nonnull NSNumber *)anotherNumber {
+    NSDecimalNumber *num1 = [[NSDecimalNumber alloc] initWithDouble:[number doubleValue]];
+    NSDecimalNumber *num2 = [[NSDecimalNumber alloc] initWithDouble:[anotherNumber doubleValue]];
+    NSDecimalNumber *num = [num1 decimalNumberByAdding:num2];
+    return num;
+}
+
+/// 减法运算
+/// - Parameters:
+///   - number: 被减数
+///   - anotherNumber: 减数
+///   - return 结果
+- (nonnull NSNumber *)subtractOperationWithDecimalNumber:(nonnull NSNumber *)number anOtherDecimalNumber:(nonnull NSNumber *)anotherNumber {
+    NSDecimalNumber *num1 = [[NSDecimalNumber alloc] initWithDouble:[number doubleValue]];
+    NSDecimalNumber *num2 = [[NSDecimalNumber alloc] initWithDouble:[anotherNumber doubleValue]];
+    NSDecimalNumber *num = [num1 decimalNumberBySubtracting:num2];
+    return num;
+}
+
 @end
 
