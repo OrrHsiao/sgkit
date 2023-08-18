@@ -3,7 +3,7 @@
 //  SGKit
 //
 //  Created by 萧傲 on 2023/8/11.
-//
+//  定义步进器需要使用到的一些协议
 
 #ifndef SGStepperProtocolDefine_h
 #define SGStepperProtocolDefine_h
@@ -27,6 +27,7 @@
 
 /// 即将结束编辑内容
 /// - Parameter value: 内容
+/// - return 是否允许收回键盘 YES:允许 NO:不允许
 - (BOOL)valueShouldEndEditing:(nullable NSString *)value;
 
 /// 结束编辑内容
@@ -44,6 +45,7 @@
 /// - Parameters:
 ///   - stepper: 步进器对象
 ///   - value: 步进器当前值
+///   return 格式化后的值
 - (nullable NSString *)stepper:(nonnull SGStepper *)stepper formatValue:(double)value;
 
 @end

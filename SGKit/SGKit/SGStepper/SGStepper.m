@@ -29,14 +29,7 @@
 
 @implementation SGStepper
 
-/*
-// Only override drawRect: if you perform custom drawing.
-// An empty implementation adversely affects performance during animation.
-- (void)drawRect:(CGRect)rect {
-    // Drawing code
-}
-*/
-
+/// 初始化方法
 - (instancetype)init {
     self = [self initWithTheme:SGStepperThemeDefault];
     return self;
@@ -44,6 +37,7 @@
 
 /// 初始化方法
 /// - Parameter theme: 步进器主题
+/// - return 实例对象
 - (instancetype)initWithTheme:(SGStepperTheme)theme {
     self = [super init];
     if (self) {
@@ -59,23 +53,25 @@
     self.defaultValue = 1;
     self.allowEmpty = NO;
     self.digits = 0;
-    self.disabled = NO;
     self.readonly = NO;
+    self.disabled = NO;
     self.max = DBL_MAX;
     self.min = 1;
     self.equalLimitDisabled = NO;
     self.step = 1;
     self.theme = _theme;
+    self.formatterDelegate = nil;
     self.value = self.defaultValue;
 }
 
+/// 初始化并添加视图
 - (void)initViews {
-//    self.backgroundColor = [UIColor whiteColor];
     [self addSubview:self.decreaseButton];
     [self addSubview:self.increaseButton];
     [self addSubview:self.inputView];
 }
 
+/// 视图布局
 - (void)layoutSubviews {
     [super layoutSubviews];
     //按钮边距
@@ -116,7 +112,7 @@
     }];
 }
 
-/// 更新主图
+/// 更新主题样式
 - (void)refreshTheme {
     //更新自身样式
     switch (self.theme) {
@@ -172,7 +168,7 @@
         stringValue = [self.formatterDelegate stepper:self formatValue:self.value];
     }else{
         
-        stringValue = [SGStepperUtil getRoundDownStringWithValue:self.value afterPoint:self.digits];
+        stringValue = [SGStepperUtil formatterDoubleInRoundDownMode:self.value afterPoint:self.digits];
     }
     NSLog(@"更新页面显示的值:%@", stringValue);
     self.inputView.value = stringValue;
@@ -264,6 +260,9 @@
 }
 
 #pragma mark - SGStepperValueEditDelegate
+/// 即将结束编辑内容
+/// - Parameter value: 输入框内容
+/// return 是否允许收回键盘 YES 是 NO 否
 - (BOOL)valueShouldEndEditing:(NSString *)value {
     //判断输入的内容是否有效
     if (value == nil || [value isEqualToString:@""]) {
@@ -282,15 +281,19 @@
     }
 }
 
+/// 已结束编辑内容
+/// - Parameter value: <#value description#>
 - (void)valueDidEndEditing:(NSString *)value {
     //如果是空值,则将value设置为默认值
     if (!value || [value isEqualToString:@""]) {
         _value = _defaultValue;
     }
+    //设置到value,同时对值进行进行格式化
     self.value = [value doubleValue];
 }
 
 #pragma mark - Setter And Getter
+/// +号按钮get方法
 - (SGStepperButton *)increaseButton {
     if (!_increaseButton) {
         _increaseButton = [[SGStepperButton alloc] initWithType:SGStepperOpearateTypeIncrease theme:self.theme];
@@ -299,6 +302,7 @@
     return _increaseButton;
 }
 
+/// -号按钮get方法
 - (SGStepperButton *)decreaseButton {
     if (!_decreaseButton) {
         _decreaseButton = [[SGStepperButton alloc] initWithType:SGStepperOpearateTypeeDecrease theme:self.theme];
@@ -307,6 +311,7 @@
     return _decreaseButton;
 }
 
+/// 输入视图get方法
 - (SGStepperInputView *)inputView {
     if (!_inputView) {
         _inputView = [[SGStepperInputView alloc] initWithTheme:self.theme];
@@ -315,63 +320,87 @@
     return _inputView;
 }
 
+/// 设置主题
+/// - Parameter theme: 主题样式
 - (void)setTheme:(SGStepperTheme)theme {
     _theme = theme;
     [self refreshTheme];
 }
 
+/// 设置输入框是否只读属性
+/// - Parameter inputReadonly: YES:只读 NO:可编辑
 - (void)setInputReadonly:(BOOL)inputReadonly {
     _inputReadonly = inputReadonly;
     [self refreshInputReadonlyStyle];
 }
 
+/// 设置-号按钮是否只读属性
+/// - Parameter decreaseReadonly: YES:只读 NO:可点击
 - (void)setDecreaseReadonly:(BOOL)decreaseReadonly {
     _decreaseReadonly = decreaseReadonly;
     [self refreshDecreaseButtonReadonlyStyle];
 }
 
+/// 设置+号按钮是否只读属性
+/// - Parameter increaseReadonly: YES:只读 NO:可点击
 - (void)setIncreaseReadonly:(BOOL)increaseReadonly {
     _increaseReadonly = increaseReadonly;
     [self refreshIncreaseButtonReadonlyStyle];
 }
 
+/// 设置步进器是否只读属性,同步改变输入框/+/-视图
+/// - Parameter readonly: YES:只读 NO:可交互
 - (void)setReadonly:(BOOL)readonly {
     _readonly = readonly;
     [self refreshReadonlyStyle];
 }
 
+/// 设置输入框是否禁用属性,同步更新该输入框的readonly属性
+/// - Parameter inputDisabled: YES:禁用 NO:不禁用
 - (void)setInputDisabled:(BOOL)inputDisabled {
     _inputDisabled = inputDisabled;
     [self refreshInputDisabledStyle];
 }
 
+/// 设置-号按钮是否禁用,同步更新该按钮的readonly属性
+/// - Parameter decreaseDisabled: YES:禁用 NO:不禁用
 - (void)setDecreaseDisabled:(BOOL)decreaseDisabled {
     _decreaseDisabled = decreaseDisabled;
     [self refreshDecreaseButtonDisabledStyle];
 }
 
+/// 设置+号按钮是否禁用,同步更新该按钮的readonly属性
+/// - Parameter increaseDisabled: YES:禁用 NO:不禁用
 - (void)setIncreaseDisabled:(BOOL)increaseDisabled {
     _increaseDisabled = increaseDisabled;
     [self refreshIncreaseButtonDisabledStyle];
 }
 
+/// 设置步进器是否禁用,同步更新步进器的readonly属性
+/// - Parameter disabled: YES:禁用 NO:不禁用
 - (void)setDisabled:(BOOL)disabled {
     _disabled = disabled;
     [self refreshDisabledStyle];
 }
 
+/// 设置值,内部会进行格式化,调用外部formatter代理并同步更新输入框的值
+/// - Parameter value: 值
 - (void)setValue:(double)value {
     //直接设置值时,也调用一下运算逻辑去处理最大最小值相关的逻辑
     _value = [SGStepperLogic operateWithValue:value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:0];
     [self updateDisplayValue];
 }
 
+/// 设置格式化到小数点后的固定位数
+/// - Parameter digits: 位数
 - (void)setDigits:(short)digits {
     _digits = digits;
     //刷新一下显示的样式
     [self updateDisplayValue];
 }
 
+/// 设置外部格式化器代理
+/// - Parameter formatterDelegate: 代理实例
 - (void)setFormatterDelegate:(id<SGStepperValueFormatterDelegate>)formatterDelegate {
     _formatterDelegate = formatterDelegate;
     //刷新一下显示的样式

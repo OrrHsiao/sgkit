@@ -25,18 +25,11 @@
 
 @implementation SGStepperButton
 
-/*
-// Only override drawRect: if you perform custom drawing.
-// An empty implementation adversely affects performance during animation.
-- (void)drawRect:(CGRect)rect {
-    // Drawing code
-}
-*/
-
 /// 初始化方法,根据类型及主题初始化步进器按钮
 /// - Parameters:
 ///   - type: 按钮类型
 ///   - theme: 步进器主题
+///   - return: 实例对象
 - (instancetype)initWithType:(SGStepperOpearateType)type theme:(SGStepperTheme)theme {
     self = [super init];
     if (self) {
@@ -57,6 +50,7 @@
 /// 初始化默认样式
 - (void)initDefaultTheme {
     self.titleFont = [SGStepperDefaultTheme stepperButtonTitleFont];
+    //refreshTheme会设置,这里注掉
 //    self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
     self.backgroundColor = [SGStepperDefaultTheme stepperButtonDefaultBackgroundColorWithTheme:self.theme];
     NSString *title = nil;
@@ -99,6 +93,7 @@
     self.userInteractionEnabled = !self.readonly;
 }
 
+/// 布局
 - (void)layoutSubviews {
     [super layoutSubviews];
     [self.button mas_remakeConstraints:^(MASConstraintMaker *make) {
@@ -118,6 +113,8 @@
 }
 
 #pragma mark - Setter And Getter
+
+/// 按钮get方法
 - (UIButton *)button {
     if (!_button) {
         _button = [UIButton buttonWithType:UIButtonTypeCustom];
@@ -125,42 +122,40 @@
     return _button;
 }
 
+/// 设置标题字体样式
+/// - Parameter titleFont: 字体样式
 - (void)setTitleFont:(UIFont *)titleFont {
     self.button.titleLabel.font = titleFont;
 }
 
-//- (UIFont *)titleFont {
-//    if (!_titleFont) {
-//        _titleFont = [SGStepperDefaultTheme stepperButtonTitleFont];
-//    }
-//    return _titleFont;
-//}
-
+/// 设置标题颜色
+/// - Parameter titleColor: 颜色
 - (void)setTitleColor:(UIColor *)titleColor {
     [self.button setTitleColor:titleColor forState:UIControlStateNormal];
 }
 
-//- (UIColor *)titleColor {
-//    if (!_titleColor) {
-//        _titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
-//    }
-//    return _titleColor;
-//}
-
+/// 设置背景色
+/// - Parameter backgroundColor: 背景色
 - (void)setBackgroundColor:(UIColor *)backgroundColor {
     [self.button setBackgroundColor:backgroundColor];
 }
 
+/// 设置主题样式
+/// - Parameter theme: 主题
 - (void)setTheme:(SGStepperTheme)theme {
     _theme = theme;
     [self refreshTheme];
 }
 
+/// 设置是否禁用,会同步更新readonly属性
+/// - Parameter disabled: YES:禁用 NO:不禁用
 - (void)setDisabled:(BOOL)disabled {
     _disabled = disabled;
     [self refreshDisabledState];
 }
 
+/// 设置是否只读
+/// - Parameter readonly: YES:只读 NO:可点击
 - (void)setReadonly:(BOOL)readonly {
     _readonly = readonly;
     [self refreshReadonlyState];

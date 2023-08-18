@@ -10,20 +10,15 @@
 
 /// 步进器主题
 typedef NS_ENUM(NSInteger, SGStepperTheme) {
-    /// 默认风格
-    SGStepperThemeDefault = 0,
-    /// 圆角风格
-    SGStepperThemeRound,
-    /// 边框风格
-    SGStepperThemeSquare,
+    SGStepperThemeDefault = 0, // 默认风格
+    SGStepperThemeRound, // 圆角风格
+    SGStepperThemeSquare, // 边框风格
 };
 
 /// 数据操作类型
 typedef NS_ENUM (NSInteger, SGStepperOpearateType) {
-    /// 增加
-    SGStepperOpearateTypeIncrease,
-    /// 减少
-    SGStepperOpearateTypeeDecrease,
+    SGStepperOpearateTypeIncrease, // 增加
+    SGStepperOpearateTypeeDecrease, // 减少
 };
 
 #endif /* SGStepperConstDefine_h */

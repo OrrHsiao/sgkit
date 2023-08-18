@@ -3,7 +3,7 @@
 //  SGKit
 //
 //  Created by 萧傲 on 2023/8/10.
-//
+//  按钮默认使用的颜色/字体/边框等属性
 
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>

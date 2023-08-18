@@ -34,23 +34,12 @@ static NSString *cellId = @"demoCellId";
     [self initViews];
 }
 
+/// 初始化视图
 - (void)initViews {
     [self.view addSubview:self.tableView];
-    
-//    SGStepperButton *btn = [[SGStepperButton alloc] initWithType:SGStepperButtonTypeIncrease theme:SGStepperThemeDefault];
-//    [self.view addSubview:btn];
-//    [btn.button addTarget:self action:@selector(click) forControlEvents:UIControlEventTouchUpInside];
-//    [btn mas_makeConstraints:^(MASConstraintMaker *make) {
-//            make.left.top.offset(50);
-//            make.width.height.offset(50);
-//    }];
-//    btn.readonly = YES;
 }
 
-- (void)click {
-    NSLog(@"111");
-}
-
+/// 视图布局
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     [self.tableView mas_remakeConstraints:^(MASConstraintMaker *make) {
@@ -174,11 +163,16 @@ static NSString *cellId = @"demoCellId";
 }
 
 #pragma mark - SGStepperValueFormatterDelegate
+/// 步进器代理方法
+/// - Parameters:
+///   - stepper: 步进器对象
+///   - value: 步进器当前值
 - (nullable NSString *)stepper:(nonnull SGStepper *)stepper formatValue:(double)value {
-    return [NSString stringWithFormat:@"$%.1f", value];
+    return [NSString stringWithFormat:@"%.1f克", value];
 }
 
 #pragma mark - Setter And Getter
+/// tableview get方法
 - (UITableView *)tableView {
     if (!_tableView) {
         _tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
@@ -191,6 +185,7 @@ static NSString *cellId = @"demoCellId";
     return _tableView;
 }
 
+/// cell section标题get方法
 - (NSArray<NSString *> *)sectionTitleArray {
     if (!_sectionTitleArray) {
         _sectionTitleArray = @[
@@ -207,6 +202,7 @@ static NSString *cellId = @"demoCellId";
     return _sectionTitleArray;
 }
 
+/// cell标题数组get方法
 - (NSArray<NSArray *> *)cellTitleArray {
     if (!_cellTitleArray) {
         _cellTitleArray = @[

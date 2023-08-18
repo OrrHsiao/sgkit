@@ -20,9 +20,18 @@ NS_ASSUME_NONNULL_BEGIN
 /// - Parameter string: 字符串
 + (BOOL)isPureDouble:(nullable NSString *)string;
 
-+ (double)getRoundDownDoubleWithValue:(double)value afterPoint:(short)position;
+/// 裁剪double数值到n位小数点后,不四舍五入
+/// - Parameters:
+///   - value: double数值
+///   - position: 小数点位数
+///   - return 格式化后的double
++ (double)roundDownDoubleValue:(double)value afterPoint:(short)position;
 
-+ (nullable NSString *)getRoundDownStringWithValue:(double)value afterPoint:(short)position;
+/// 格式化double数值到n位小数点后,不四舍五入
+/// - Parameters:
+///   - value: 值
+///   - position: 格式化后的double(字符串类型)
++ (nullable NSString *)formatterDoubleInRoundDownMode:(double)value afterPoint:(short)position;
 
 @end
 

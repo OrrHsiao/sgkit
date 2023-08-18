@@ -13,13 +13,6 @@
 static CGFloat SGStepperInputViewMargin = 3;
 
 @interface SGStepperInputView() <UITextFieldDelegate>
-{
-    UIFont *_titleFont;
-    UIColor *_titleColor;
-    SGStepperTheme _theme;
-    BOOL _disabled;
-    BOOL _readonly;
-}
 
 /// 输入框
 @property (nonatomic, strong, nonnull) UITextField *textFiled;
@@ -28,17 +21,10 @@ static CGFloat SGStepperInputViewMargin = 3;
 
 @implementation SGStepperInputView
 
-/*
-// Only override drawRect: if you perform custom drawing.
-// An empty implementation adversely affects performance during animation.
-- (void)drawRect:(CGRect)rect {
-    // Drawing code
-}
-*/
-
 /// 初始化方法,根据类型及主题初始化步进器输入视图
 /// - Parameters:
 ///   - theme: 步进器主题
+///   - return 实例对象
 - (instancetype)initWithTheme:(SGStepperTheme)theme {
     self = [super initWithFrame:CGRectZero];
     if (self) {
@@ -86,6 +72,7 @@ static CGFloat SGStepperInputViewMargin = 3;
     }
 }
 
+/// 布局
 - (void)layoutSubviews {
     [super layoutSubviews];
     [self.textFiled mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -94,6 +81,8 @@ static CGFloat SGStepperInputViewMargin = 3;
 }
 
 #pragma mark - UITextFieldDelegate
+/// 即将结束编辑内容
+/// - Parameter value: 内容
 - (BOOL)textFieldShouldEndEditing:(UITextField *)textField {
     if (self.delegate && [self.delegate respondsToSelector:@selector(valueShouldEndEditing:)]) {
         return [self.delegate valueShouldEndEditing:textField.text];
@@ -101,6 +90,8 @@ static CGFloat SGStepperInputViewMargin = 3;
     return YES;
 }
 
+/// 结束编辑内容
+/// - Parameter value: 内容
 - (void)textFieldDidEndEditing:(UITextField *)textField {
     if (self.delegate && [self.delegate respondsToSelector:@selector(valueDidEndEditing:)]) {
         [self.delegate valueDidEndEditing:textField.text];
@@ -108,6 +99,7 @@ static CGFloat SGStepperInputViewMargin = 3;
 }
 
 #pragma mark - Setter And Getter
+/// 输入框get方法
 - (UITextField *)textFiled {
     if (!_textFiled) {
         _textFiled = [[UITextField alloc] init];
@@ -118,29 +110,41 @@ static CGFloat SGStepperInputViewMargin = 3;
     return _textFiled;
 }
 
+/// 设置标题字体
+/// - Parameter titleFont: 字体
 - (void)setTitleFont:(UIFont *)titleFont {
     self.textFiled.font = titleFont;
 }
 
+/// 设置标题颜色
+/// - Parameter titleColor: 颜色
 - (void)setTitleColor:(UIColor *)titleColor {
     self.textFiled.textColor = titleColor;
 }
 
+/// 设置主题
+/// - Parameter theme: 主题样式
 - (void)setTheme:(SGStepperTheme)theme {
     _theme = theme;
     [self refreshTheme];
 }
 
+/// 设置是否禁用,同步更新readonly属性
+/// - Parameter disabled: YES:禁用 NO:可编辑
 - (void)setDisabled:(BOOL)disabled {
     _disabled = disabled;
     [self refreshDisabledState];
 }
 
+/// 设置是否只读
+/// - Parameter readonly: YES:只读 NO:可编辑
 - (void)setReadonly:(BOOL)readonly {
     _readonly = readonly;
     [self refreshReadOnlyState];
 }
 
+/// 设置输入框显示内容
+/// - Parameter value: 内容
 - (void)setValue:(NSString *)value {
     _value = value;
     self.textFiled.text = value;

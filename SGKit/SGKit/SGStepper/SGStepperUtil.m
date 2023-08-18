@@ -25,7 +25,12 @@
     return [scan scanDouble:&val] && [scan isAtEnd];
 }
 
-+ (double)getRoundDownDoubleWithValue:(double)value afterPoint:(short)position {
+/// 裁剪double数值到n位小数点后,不四舍五入
+/// - Parameters:
+///   - value: double数值
+///   - position: 小数点位数
+///   - return 格式化后的double
++ (double)roundDownDoubleValue:(double)value afterPoint:(short)position {
     /*
      @param roundingMode 舍入方式,NSRoundPlain:四舍五入 NSRoundDown:只舍不入 NSRoundUp:只入不舍 NSRoundBankers:四舍六入, 中间值时, 取最近的,保持保留最后一位为偶数
      @param scale 小数点后舍入值的位数
@@ -49,7 +54,11 @@
     return [roundedOunces doubleValue];
 }
 
-+ (nullable NSString *)getRoundDownStringWithValue:(double)value afterPoint:(short)position {
+/// 格式化double数值到n位小数点后,不四舍五入
+/// - Parameters:
+///   - value: 值
+///   - position: 格式化后的double(字符串类型)
++ (nullable NSString *)formatterDoubleInRoundDownMode:(double)value afterPoint:(short)position {
     NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
     //小数形式
     formatter.numberStyle = NSNumberFormatterDecimalStyle;

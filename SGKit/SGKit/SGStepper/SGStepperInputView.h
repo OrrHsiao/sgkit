@@ -37,6 +37,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// 初始化方法,根据类型及主题初始化步进器输入视图
 /// - Parameters:
 ///   - theme: 步进器主题
+///   - return 实例对象
 - (instancetype)initWithTheme:(SGStepperTheme)theme;
 
 @end
