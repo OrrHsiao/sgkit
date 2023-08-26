@@ -15,22 +15,16 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 主题
 @property (nonatomic, assign) SGStepperTheme theme;
-
 /// 是否禁用按钮,默认为NO
 @property (nonatomic, assign) BOOL disabled;
-
 /// 是否只读,默认为NO
 @property (nonatomic, assign) BOOL readonly;
-
 /// 设置步进器标题字体大小,默认值见SGStepDefaultTheme
 @property (nonatomic, strong, nonnull) UIFont *titleFont;
-
 /// 设置步进器标题字体颜色,默认值见SGStepDefaultTheme
 @property (nonatomic, strong, nonnull) UIColor *titleColor;
-
 /// 背景颜色,默认值见SGStepDefaultTheme
 @property (nonatomic, strong, nonnull) UIColor *backgroundColor;
-
 /// 按钮
 @property (nonatomic, strong, nonnull) UIButton *button;
 
@@ -39,7 +33,8 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - type: 按钮类型
 ///   - theme: 步进器主题
 ///   return 实例对象
-- (instancetype)initWithType:(SGStepperOpearateType)type theme:(SGStepperTheme)theme;
+- (instancetype)initWithType:(SGStepperOpearateType)type
+                       theme:(SGStepperTheme)theme;
 
 @end
 

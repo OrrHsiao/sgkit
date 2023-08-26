@@ -16,7 +16,8 @@
 /// - Parameters:
 ///   - type: 按钮类型
 ///   - theme: 步进器主题
-- (nullable instancetype)initWithType:(SGStepperOpearateType)type theme:(SGStepperTheme)theme;
+- (nullable instancetype)initWithType:(SGStepperOpearateType)type
+                                theme:(SGStepperTheme)theme;
 
 @end
 
@@ -24,6 +25,11 @@
 @protocol SGStepperValueEditDelegate <NSObject>
 
 @optional
+
+/// 内容即将改变
+/// - Parameter value: 改变后的内容
+/// - return 是否允许改变 YES:允许 NO:不允许
+- (BOOL)valueWillChange:(nonnull NSString *)value;
 
 /// 即将结束编辑内容
 /// - Parameter value: 内容
@@ -47,7 +53,8 @@
 ///   - value: 步进器当前值
 ///   - return 格式化后的值,为了保持外部格式化代理最为最高优先级,返回值为NSString类型,因为返回double,还需要格式化才能显示
 ///     return的String值应该可以转换为double/NSInteger,否则会导致键盘无法收回,因为键盘输入非double/NSInteger值,禁止收回键盘
-- (nullable NSString *)stepper:(nonnull SGStepper *)stepper formatValue:(double)value;
+- (nullable NSString *)stepper:(nonnull SGStepper *)stepper
+                   formatValue:(double)value;
 
 @end
 

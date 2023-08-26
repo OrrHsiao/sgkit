@@ -14,9 +14,6 @@ static CGFloat SGStepperInputViewMargin = 3;
 
 @interface SGStepperInputView() <UITextFieldDelegate>
 
-/// 输入框
-@property (nonatomic, strong, nonnull) UITextField *textFiled;
-
 @end
 
 @implementation SGStepperInputView
@@ -58,7 +55,7 @@ static CGFloat SGStepperInputViewMargin = 3;
     self.readonly = self.disabled;
     if (self.disabled == NO) {
         self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
-    }else{
+    } else {
         self.titleColor = [SGStepperDefaultTheme stepperButtonTitleDisabledColor];
     }
 }
@@ -95,6 +92,21 @@ static CGFloat SGStepperInputViewMargin = 3;
 - (void)textFieldDidEndEditing:(UITextField *)textField {
     if (self.delegate && [self.delegate respondsToSelector:@selector(valueDidEndEditing:)]) {
         [self.delegate valueDidEndEditing:textField.text];
+    }
+}
+
+/// 输入内容即将改变
+/// - Parameters:
+///   - textField: 输入框
+///   - range: 改变的内容的range
+///   - string: 改变的内容
+- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
+    NSMutableString *text = [NSMutableString stringWithString:textField.text];
+    [text replaceCharactersInRange:range withString:string];
+    if (self.delegate && [self.delegate respondsToSelector:@selector(valueWillChange:)]) {
+        return [self.delegate valueWillChange:text];
+    } else {
+        return YES;
     }
 }
 

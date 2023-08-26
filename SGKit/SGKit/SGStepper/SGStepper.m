@@ -18,10 +18,8 @@
 
 /// +号按钮
 @property (nonatomic, strong, nonnull)SGStepperButton *increaseButton;
-
 /// -号按钮
 @property (nonatomic, strong, nonnull)SGStepperButton *decreaseButton;
-
 /// 输入视图
 @property (nonatomic, strong, nonnull)SGStepperInputView *inputView;
 
@@ -79,7 +77,7 @@
     if (self.theme == SGStepperThemeSquare) {
         //theme为边框时,边距等于边框宽邸
         buttonMargin = [SGStepperDefaultTheme stepperBoardWidth];
-    }else{
+    } else {
         buttonMargin = 0;
     }
     //按钮宽高
@@ -101,7 +99,7 @@
     if (buttonMargin <= 0) {
         //按钮没有边距,控件间距默认为1
         space = 1;
-    }else{
+    } else {
         //按钮有边距,控件间距占用按钮边框位置
         space = buttonMargin;
     }
@@ -148,14 +146,18 @@
 
 /// 点击+号按钮
 - (void)clickIncreaseButton {
-    NSLog(@"点击+号按钮");
+    //收回键盘
+    [self.inputView.textFiled resignFirstResponder];
+    //执行运算逻辑
     _value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
     [self updateDisplayValue];
 }
 
 /// 点击-号按钮
 - (void)clickDecreaseButton {
-    NSLog(@"点击-号按钮");
+    //收回键盘
+    [self.inputView.textFiled resignFirstResponder];
+    //执行运算逻辑
     _value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeeDecrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
     [self updateDisplayValue];
 }
@@ -166,11 +168,9 @@
     NSString *stringValue;
     if (self.formatterDelegate && [self.formatterDelegate respondsToSelector:@selector(stepper:formatValue:)]) {
         stringValue = [self.formatterDelegate stepper:self formatValue:self.value];
-    }else{
-        
-        stringValue = [SGStepperUtil formatterDoubleInRoundDownMode:self.value afterPoint:self.digits];
+    } else {
+        stringValue = [SGStepperUtil formatterDoubleToString:self.value afterPoint:self.digits];
     }
-    NSLog(@"更新页面显示的值:%@", stringValue);
     self.inputView.value = stringValue;
 }
 
@@ -259,37 +259,73 @@
     self.readonly = self.disabled;
 }
 
+/// 检验内容是否是有效的步进器值
+/// - Parameter value: 字符串
+- (BOOL)checkValueIsValid:(NSString *)value {
+    //允许输入空值,在即将结束编辑时处理
+    if ([value isEqualToString:@""]) {
+        return YES;
+    }
+    BOOL allowDigits = YES;
+    if (self.digits > 0) {
+        allowDigits = YES;
+    } else {
+        allowDigits = NO;
+    }
+    if (allowDigits) {
+        //允许输入小数
+        if ([SGStepperUtil isPureInteger:value]) {
+            return YES;
+        } else if ([SGStepperUtil isPureDouble:value]) {
+            return YES;
+        } else {
+            return NO;
+        }
+    } else {
+        if ([SGStepperUtil isPureInteger:value]) {
+            return YES;
+        } else {
+            return NO;
+        }
+    }
+    return NO;
+}
+
 #pragma mark - SGStepperValueEditDelegate
+/// 输入内容即将改变
+/// - Parameters:
+///   - textField: 输入框
+///   - range: 改变的内容的range
+///   - string: 改变的内容
+- (BOOL)valueWillChange:(NSString *)value {
+    return [self checkValueIsValid:value];
+}
+
 /// 即将结束编辑内容
 /// - Parameter value: 输入框内容
 /// return 是否允许收回键盘 YES 是 NO 否
 - (BOOL)valueShouldEndEditing:(NSString *)value {
     //判断输入的内容是否有效
     if (value == nil || [value isEqualToString:@""]) {
-        NSLog(@"输入框内容为空");
-        return YES;
+        //输入框内容为空,允许为空时,可以收回键盘,不允许为空时,不允许收回键盘
+        if (self.allowEmpty) {
+            return YES;
+        } else {
+            return NO;
+        }
     }
-    if ([SGStepperUtil isPureInteger:value]) {
-        NSLog(@"输入框内容为Integer");
-        return YES;
-    }else if ([SGStepperUtil isPureDouble:value]) {
-        NSLog(@"输入框内容为double");
-        return YES;
-    }else{
-        NSLog(@"输入框内容不是Integer也不是double");
-        return NO;
-    }
+    return [self checkValueIsValid:value];
 }
 
 /// 已结束编辑内容
-/// - Parameter value: <#value description#>
+/// - Parameter value: 输入框内容
 - (void)valueDidEndEditing:(NSString *)value {
     //如果是空值,则将value设置为默认值
     if (!value || [value isEqualToString:@""]) {
         _value = _defaultValue;
     }
     //设置到value,同时对值进行进行格式化
-    self.value = [value doubleValue];
+    self.value = [SGStepperUtil formatterStringToDouble:value];
 }
 
 #pragma mark - Setter And Getter

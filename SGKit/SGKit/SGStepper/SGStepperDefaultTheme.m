@@ -6,90 +6,86 @@
 //
 
 #import "SGStepperDefaultTheme.h"
+#import "UIColor+SGTheme.h"
 
 @implementation SGStepperDefaultTheme
 
-/// 步进按钮默认标题颜色:黑色
+/// 步进按钮默认标题颜色,默认值:SGTheme text5
 + (nonnull UIColor *)stepperButtonTitleColor {
-    return [UIColor blackColor];
+    return [UIColor text5];
 }
 
-/// 步进按钮标题禁用时颜色:(191,191,191)
+/// 步进按钮标题禁用时颜色,默认值:SGTheme text2
 + (nonnull UIColor *)stepperButtonTitleDisabledColor {
-    return [UIColor colorWithRed:191/255.f green:191/255.f blue:191/255.f alpha:1];
+    return [UIColor text2];
 }
 
-/// 步进按钮默认标题字体大小:17
+/// 步进按钮默认标题字体,默认值:系统字体17大小
 + (nonnull UIFont *)stepperButtonTitleFont {
     return [UIFont systemFontOfSize:17];
 }
 
-/// 步进按钮默认背景色:默认:(247,247,247) 圆角:(247,247,247) 边框:白色
+/// 步进按钮默认背景色,默认值:默认主题:SGTheme fill2 圆角主题:SGTheme fill2 边框主题:SGTheme white
 + (nonnull UIColor *)stepperButtonDefaultBackgroundColorWithTheme:(SGStepperTheme)theme {
     UIColor *color = nil;
     switch (theme) {
         case SGStepperThemeDefault:
-            color = [UIColor colorWithRed:247/255.f green:247/255.f blue:247/255.f alpha:1];
+            color = [UIColor fill2];
             break;
         case SGStepperThemeRound:
-            color = [UIColor colorWithRed:247/255.f green:247/255.f blue:247/255.f alpha:1];
+            color = [UIColor fill2];
             break;
         case SGStepperThemeSquare:
-            color = [UIColor whiteColor];
+            color = [UIColor white];
             break;
         default:
-            color = [UIColor colorWithRed:247/255.f green:247/255.f blue:247/255.f alpha:1];
+            color = [UIColor fill2];
             break;
     }
     return color;
 }
 
-/// 默认边框色:(247,247,247)
+/// 默认边框色,默认值:SGTheme line
 + (nonnull UIColor *)stepperBoardColor {
-    return [UIColor colorWithRed:247/255.f green:247/255.f blue:247/255.f alpha:1];
+    return [UIColor line];
 }
 
-/// 默认边框宽度,默认为1
+/// 默认边框宽度,默认值:1
 + (CGFloat)stepperBoardWidth {
     return 1.f;
 }
 
-/// 步进器默认背景色,默认为白色
-+ (nonnull UIColor *)stepperBackgroundColor {
-    return [UIColor whiteColor];
-}
-
-/// 步进按钮默认标题颜色,默认为黑色
+/// 步进输入框默认标题颜色,默认值:SGTheme text5
 + (nonnull UIColor *)stepperInputViewTitleColor {
-    return [UIColor blackColor];
+    return [UIColor text5];
 }
 
-/// 步进按钮默认标题字体大小,默认为15
+/// 步进输入框默认标题字体大小,默认值:系统字体15大小
 + (nonnull UIFont *)stepperInputViewTitleFont {
     return [UIFont systemFontOfSize:15];
 }
 
-/// 步进按钮默认背景色,默认:(247,247,247) 圆角:白色 边框:白色
+/// 步进按钮默认背景色,默认值:默认主题:SGTheme fill2 圆角主题:SGTheme fill2 边框主题:SGTheme white
 + (nonnull UIColor *)stepperInputViewDefaultBackgroundColorWithTheme:(SGStepperTheme)theme {
     UIColor *color = nil;
     switch (theme) {
         case SGStepperThemeDefault:
-            color = [UIColor colorWithRed:247/255.f green:247/255.f blue:247/255.f alpha:1];
+            color = [UIColor fill2];
             break;
         case SGStepperThemeRound:
-            color = [UIColor whiteColor];
+            color = [UIColor white];
             break;
         case SGStepperThemeSquare:
-            color = [UIColor whiteColor];
+            color = [UIColor white];
             break;
         default:
-            color = [UIColor colorWithRed:247/255.f green:247/255.f blue:247/255.f alpha:1];
+            color = [UIColor fill2];
             break;
     }
     return color;
 }
 
-/// 圆角值:默认为3
+/// 圆角值,默认值3
 + (CGFloat)stepperCornerRadius {
     return 3;
 }

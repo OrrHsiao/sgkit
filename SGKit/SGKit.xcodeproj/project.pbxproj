@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		0D659C1F2A8BBF5900E550E4 /* SGStepperUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D659C1E2A8BBF5900E550E4 /* SGStepperUtil.m */; };
 		0D659C222A8BC96100E550E4 /* SGStepperLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D659C212A8BC96100E550E4 /* SGStepperLogic.m */; };
+		0D659C272A9A561500E550E4 /* UIColor+SGKit.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D659C232A9A561500E550E4 /* UIColor+SGKit.m */; };
+		0D659C282A9A561500E550E4 /* UIColor+SGTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D659C262A9A561500E550E4 /* UIColor+SGTheme.m */; };
 		0DA67E2E2A83C64D00DB72B0 /* SGStepper.m in Sources */ = {isa = PBXBuildFile; fileRef = 0DA67E2D2A83C64D00DB72B0 /* SGStepper.m */; };
 		0DA67E312A83C81400DB72B0 /* DemoTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 0DA67E302A83C81400DB72B0 /* DemoTableViewCell.m */; };
 		0DA67E352A852FE500DB72B0 /* SGStepperButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 0DA67E342A852FE500DB72B0 /* SGStepperButton.m */; };
@@ -50,6 +52,10 @@
 		0D659C1E2A8BBF5900E550E4 /* SGStepperUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SGStepperUtil.m; sourceTree = "<group>"; };
 		0D659C202A8BC96100E550E4 /* SGStepperLogic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SGStepperLogic.h; sourceTree = "<group>"; };
 		0D659C212A8BC96100E550E4 /* SGStepperLogic.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SGStepperLogic.m; sourceTree = "<group>"; };
+		0D659C232A9A561500E550E4 /* UIColor+SGKit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+SGKit.m"; sourceTree = "<group>"; };
+		0D659C242A9A561500E550E4 /* UIColor+SGKit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+SGKit.h"; sourceTree = "<group>"; };
+		0D659C252A9A561500E550E4 /* UIColor+SGTheme.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+SGTheme.h"; sourceTree = "<group>"; };
+		0D659C262A9A561500E550E4 /* UIColor+SGTheme.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+SGTheme.m"; sourceTree = "<group>"; };
 		0DA67E2C2A83C64D00DB72B0 /* SGStepper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SGStepper.h; sourceTree = "<group>"; };
 		0DA67E2D2A83C64D00DB72B0 /* SGStepper.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SGStepper.m; sourceTree = "<group>"; };
 		0DA67E2F2A83C81400DB72B0 /* DemoTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DemoTableViewCell.h; sourceTree = "<group>"; };
@@ -143,6 +149,10 @@
 				0D659C1E2A8BBF5900E550E4 /* SGStepperUtil.m */,
 				0D659C202A8BC96100E550E4 /* SGStepperLogic.h */,
 				0D659C212A8BC96100E550E4 /* SGStepperLogic.m */,
+				0D659C242A9A561500E550E4 /* UIColor+SGKit.h */,
+				0D659C232A9A561500E550E4 /* UIColor+SGKit.m */,
+				0D659C252A9A561500E550E4 /* UIColor+SGTheme.h */,
+				0D659C262A9A561500E550E4 /* UIColor+SGTheme.m */,
 			);
 			path = SGStepper;
 			sourceTree = "<group>";
@@ -458,8 +468,10 @@
 			files = (
 				AA5A00D82A839838007DD0FB /* ViewController.m in Sources */,
 				0D659C1F2A8BBF5900E550E4 /* SGStepperUtil.m in Sources */,
+				0D659C272A9A561500E550E4 /* UIColor+SGKit.m in Sources */,
 				AA5A00D22A839838007DD0FB /* AppDelegate.m in Sources */,
 				0D659C222A8BC96100E550E4 /* SGStepperLogic.m in Sources */,
+				0D659C282A9A561500E550E4 /* UIColor+SGTheme.m in Sources */,
 				0DA67E312A83C81400DB72B0 /* DemoTableViewCell.m in Sources */,
 				0DA67E3A2A853EA400DB72B0 /* SGStepperDefaultTheme.m in Sources */,
 				0DA67E352A852FE500DB72B0 /* SGStepperButton.m in Sources */,

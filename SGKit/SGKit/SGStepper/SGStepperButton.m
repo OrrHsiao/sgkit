@@ -10,13 +10,6 @@
 #import "SGStepperDefaultTheme.h"
 
 @interface SGStepperButton ()
-{
-    UIFont *_titleFont;
-    UIColor *_titleColor;
-    SGStepperTheme _theme;
-    BOOL _disabled;
-    BOOL _readonly;
-}
 
 /// 按钮类型
 @property (nonatomic, assign) SGStepperOpearateType type;
@@ -30,7 +23,8 @@
 ///   - type: 按钮类型
 ///   - theme: 步进器主题
 ///   - return: 实例对象
-- (instancetype)initWithType:(SGStepperOpearateType)type theme:(SGStepperTheme)theme {
+- (instancetype)initWithType:(SGStepperOpearateType)type
+                       theme:(SGStepperTheme)theme {
     self = [super init];
     if (self) {
         [self initViews];
@@ -83,7 +77,7 @@
     self.readonly = self.disabled;
     if (!self.disabled) {
         self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
-    }else{
+    } else {
         self.titleColor = [SGStepperDefaultTheme stepperButtonTitleDisabledColor];
     }
 }
