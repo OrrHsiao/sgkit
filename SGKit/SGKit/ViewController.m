@@ -168,9 +168,10 @@ static NSString *cellId = @"demoCellId";
 ///   - stepper: 步进器对象
 ///   - value: 步进器当前值
 ///   - return 格式化后的值,为了保持外部格式化代理最为最高优先级,返回值为NSString类型,因为返回double,还需要格式化才能显示
-///     return的String值应该可以转换为double/NSInteger,否则会导致键盘无法收回,因为键盘输入非double/NSInteger值,禁止收回键盘
+///     return的String值应该可以转换为double(digital>0)/NSInteger(digital=0)
+///     否则会导致键盘无法收回,因为键盘结束输入时会校验值类型,禁止收回键盘
 - (nullable NSString *)stepper:(nonnull SGStepper *)stepper formatValue:(double)value {
-    return [NSString stringWithFormat:@"%.1f", value + 10];
+    return [NSString stringWithFormat:@"%.0f", value + 10];
 }
 
 #pragma mark - Setter And Getter
