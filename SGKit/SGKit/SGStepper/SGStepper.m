@@ -60,6 +60,7 @@
     self.theme = _theme;
     self.formatterDelegate = nil;
     self.value = self.defaultValue;
+    self.cursorColor = [UIColor systemBlueColor];
 }
 
 /// 初始化并添加视图
@@ -149,8 +150,7 @@
     //收回键盘
     [self.inputView.textFiled resignFirstResponder];
     //执行运算逻辑
-    _value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
-    [self updateDisplayValue];
+    self.value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
 }
 
 /// 点击-号按钮
@@ -158,8 +158,7 @@
     //收回键盘
     [self.inputView.textFiled resignFirstResponder];
     //执行运算逻辑
-    _value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeeDecrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
-    [self updateDisplayValue];
+    self.value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeeDecrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
 }
 
 /// 更新输入框显示的值
@@ -202,6 +201,7 @@
     if ((self.inputReadonly == self.decreaseReadonly) &&
         (self.decreaseReadonly == self.increaseReadonly) &&
         (self.inputReadonly != self.readonly)) {
+        //不调用set方法,因为样式已经更新过了
         _readonly = self.inputReadonly;
     }
 }
@@ -217,7 +217,7 @@
 /// 根据输入框的是否禁用属性,刷新输入框样式
 - (void)refreshInputDisabledStyle {
     self.inputView.disabled = self.inputDisabled;
-    //更新一下readonly的值
+    //更新一下readonly的值,不调用set方法,因为样式已经更新过了
     _inputReadonly = self.inputDisabled;
     //更新关联属性disabled
     [self refreshAssociatedPropertyDisabled];
@@ -226,7 +226,7 @@
 /// 根据-号的是否禁用属性,刷新输入框样式
 - (void)refreshDecreaseButtonDisabledStyle {
     self.decreaseButton.disabled = self.decreaseDisabled;
-    //更新一下readonly的值
+    //更新一下readonly的值,不调用set方法,因为样式已经更新过了
     _decreaseReadonly = self.decreaseReadonly;
     //更新关联属性readonly
     [self refreshAssociatedPropertyDisabled];
@@ -235,7 +235,7 @@
 /// 根据+号的是否禁用属性,刷新输入框样式
 - (void)refreshIncreaseButtonDisabledStyle {
     self.increaseButton.disabled = self.increaseDisabled;
-    //更新一下readonly的值
+    //更新一下readonly的值,不调用set方法,因为样式已经更新过了
     _increaseReadonly = self.increaseDisabled;
     //更新关联属性readonly
     [self refreshAssociatedPropertyDisabled];
@@ -247,6 +247,7 @@
     if ((self.inputDisabled == self.decreaseDisabled) &&
         (self.decreaseDisabled == self.increaseDisabled) &&
         (self.inputDisabled != self.disabled)) {
+        //不调用set方法,因为样式已经更新过了
         _disabled = self.inputDisabled;
     }
 }
@@ -322,7 +323,7 @@
 - (void)valueDidEndEditing:(NSString *)value {
     //如果是空值,则将value设置为默认值
     if (!value || [value isEqualToString:@""]) {
-        _value = _defaultValue;
+        value = [NSString stringWithFormat:@"%f", self.defaultValue];
     }
     //设置到value,同时对值进行进行格式化
     self.value = [SGStepperUtil formatterStringToDouble:value];
@@ -441,6 +442,13 @@
     _formatterDelegate = formatterDelegate;
     //刷新一下显示的样式
     [self updateDisplayValue];
+}
+
+/// 设置光标颜色
+/// - Parameter cursorColor: 颜色
+- (void)setCursorColor:(UIColor *)cursorColor {
+    _cursorColor = cursorColor;
+    self.inputView.textFiled.tintColor = cursorColor;
 }
 
 @end

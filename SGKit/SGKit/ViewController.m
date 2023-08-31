@@ -120,6 +120,10 @@ static NSString *cellId = @"demoCellId";
             //自定义格式化器
             cell.stepper.formatterDelegate = self;
             break;
+        case 8:
+            //自定义光标颜色
+            cell.stepper.cursorColor = [UIColor redColor];
+            break;
             
         default:
             break;
@@ -199,7 +203,8 @@ static NSString *cellId = @"demoCellId";
             @"只读（只读状态没有光标显示）",
             @"显示边框",
             @"圆角风格",
-            @"自定义格式化器"
+            @"自定义格式化器",
+            @"自定义光标颜色",
         ];
     }
     return _sectionTitleArray;
@@ -234,6 +239,9 @@ static NSString *cellId = @"demoCellId";
             ],
             @[
                 @"自定义格式化器"
+            ],
+            @[
+                @"自定义光标颜色"
             ],
         ];
     }

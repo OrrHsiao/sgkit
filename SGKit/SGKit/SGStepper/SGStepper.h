@@ -47,6 +47,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) double step;
 /// 主题风格,默认值:default
 @property (nonatomic, assign) SGStepperTheme theme;
+/// 光标颜色,默认值:[UIColor systemBlueColor]
+@property (nonatomic, strong) UIColor *cursorColor;
 /// 格式化器代理
 @property (nonatomic, weak, nullable) id <SGStepperValueFormatterDelegate> formatterDelegate;
 

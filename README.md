@@ -20,4 +20,5 @@
 |  equalLimitDisabled  |  是否允许操作大于/小于极限值时，操作结果等于极限值  |  BOOL  |  NO  |
 |  step  |  步长  |  double  |  1  |
 |  theme  |  主题风格:默认风格/圆角风格/边框风格  |  enum  |  默认风格  |
+|  cursorColor  |  光标颜色  |  UIColor  | [UIColor systemBlueColor]  |
 |  formatterDelegate  |  格式化器代理  |  id <SGStepperValueFormatterDelegate>  |  -  |
