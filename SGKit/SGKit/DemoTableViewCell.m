@@ -33,10 +33,6 @@
     self.selectionStyle = UITableViewCellSelectionStyleNone;
     self.contentView.backgroundColor = [UIColor whiteColor];
     [self.contentView addSubview:self.stepper];
-}
-
-- (void)layoutSubviews {
-    [super layoutSubviews];
     [self.stepper mas_makeConstraints:^(MASConstraintMaker *make) {
         make.right.offset(-14);
         make.width.offset(110);

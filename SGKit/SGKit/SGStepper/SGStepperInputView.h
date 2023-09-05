@@ -7,9 +7,29 @@
 
 #import <UIKit/UIKit.h>
 #import "SGStepperConstDefine.h"
-#import "SGStepperProtocolDefine.h"
 
 NS_ASSUME_NONNULL_BEGIN
+
+/// 定义步进器编辑即将完成时调用的协议
+@protocol SGStepperValueEditDelegate <NSObject>
+
+@optional
+
+/// 内容即将改变
+/// - Parameter value: 改变后的内容
+/// - return 是否允许改变 YES:允许 NO:不允许
+- (BOOL)valueWillChange:(nonnull NSString *)value;
+
+/// 即将结束编辑内容
+/// - Parameter value: 内容
+/// - return 是否允许收回键盘 YES:允许 NO:不允许
+- (BOOL)valueShouldEndEditing:(nullable NSString *)value;
+
+/// 结束编辑内容
+/// - Parameter value: 内容
+- (void)valueDidEndEditing:(nullable NSString *)value;
+
+@end
 
 @interface SGStepperInputView : UIView
 

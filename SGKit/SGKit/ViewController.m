@@ -9,11 +9,10 @@
 #import <Masonry/Masonry.h>
 #import "DemoTableViewCell.h"
 #import "SGStepperButton.h"
-#import "SGStepperUtil.h"
 
 static NSString *cellId = @"demoCellId";
 
-@interface ViewController ()<UITableViewDataSource, UITableViewDelegate, SGStepperValueFormatterDelegate>
+@interface ViewController ()<UITableViewDataSource, UITableViewDelegate>
 
 /// 列表视图
 @property (nonatomic, strong, nonnull) UITableView *tableView;
@@ -117,12 +116,12 @@ static NSString *cellId = @"demoCellId";
             }
             break;
         case 7:
-            //自定义格式化器
-            cell.stepper.formatterDelegate = self;
-            break;
-        case 8:
             //自定义光标颜色
             cell.stepper.cursorColor = [UIColor redColor];
+            break;
+        case 8:
+            //展示千分符
+            cell.stepper.showThousandsSeparator = YES;
             break;
             
         default:
@@ -166,18 +165,6 @@ static NSString *cellId = @"demoCellId";
     return 0;
 }
 
-#pragma mark - SGStepperValueFormatterDelegate
-/// 步进器代理方法
-/// - Parameters:
-///   - stepper: 步进器对象
-///   - value: 步进器当前值
-///   - return 格式化后的值,为了保持外部格式化代理最为最高优先级,返回值为NSString类型,因为返回double,还需要格式化才能显示
-///     return的String值应该可以转换为double(digital>0)/NSInteger(digital=0)
-///     否则会导致键盘无法收回,因为键盘结束输入时会校验值类型,禁止收回键盘
-- (nullable NSString *)stepper:(nonnull SGStepper *)stepper formatValue:(double)value {
-    return [NSString stringWithFormat:@"%.0f", value + 10];
-}
-
 #pragma mark - Setter And Getter
 /// tableview get方法
 - (UITableView *)tableView {
@@ -203,8 +190,8 @@ static NSString *cellId = @"demoCellId";
             @"只读（只读状态没有光标显示）",
             @"显示边框",
             @"圆角风格",
-            @"自定义格式化器",
             @"自定义光标颜色",
+            @"千分符",
         ];
     }
     return _sectionTitleArray;
@@ -238,10 +225,10 @@ static NSString *cellId = @"demoCellId";
                 @"圆角风格",
             ],
             @[
-                @"自定义格式化器"
+                @"自定义光标颜色"
             ],
             @[
-                @"自定义光标颜色"
+                @"千分符",
             ],
         ];
     }

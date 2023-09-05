@@ -9,7 +9,6 @@
 #import "SGStepperButton.h"
 #import "SGStepperInputView.h"
 #import "SGStepperDefaultTheme.h"
-#import "SGStepperUtil.h"
 #import "SGStepperLogic.h"
 
 #import <Masonry/Masonry.h>
@@ -40,6 +39,7 @@
     self = [super init];
     if (self) {
         [self initViews];
+        [self layoutViews];
         _theme = theme;
         [self resetToDefault];
     }
@@ -58,9 +58,9 @@
     self.equalLimitDisabled = NO;
     self.step = 1;
     self.theme = _theme;
-    self.formatterDelegate = nil;
     self.value = self.defaultValue;
     self.cursorColor = [UIColor systemBlueColor];
+    self.showThousandsSeparator = NO;
 }
 
 /// 初始化并添加视图
@@ -111,6 +111,43 @@
     }];
 }
 
+- (void)layoutViews {
+//    //按钮边距
+//    CGFloat buttonMargin = 0;
+//    if (self.theme == SGStepperThemeSquare) {
+//        //theme为边框时,边距等于边框宽邸
+//        buttonMargin = [SGStepperDefaultTheme stepperBoardWidth];
+//    } else {
+//        buttonMargin = 0;
+//    }
+//    [self.decreaseButton mas_remakeConstraints:^(MASConstraintMaker *make) {
+//        make.left.offset(buttonMargin);
+//        make.top.offset(buttonMargin);
+//        make.bottom.offset(-buttonMargin);
+//        make.width.equalTo(self.decreaseButton.mas_height);
+//    }];
+//    [self.increaseButton mas_remakeConstraints:^(MASConstraintMaker *make) {
+//        make.right.offset(-buttonMargin);
+//        make.top.offset(buttonMargin);
+//        make.bottom.offset(-buttonMargin);
+//        make.width.equalTo(self.decreaseButton.mas_height);
+//    }];
+//    //控件间间距
+//    CGFloat space = 0;
+//    if (buttonMargin <= 0) {
+//        //按钮没有边距,控件间距默认为1
+//        space = 1;
+//    } else {
+//        //按钮有边距,控件间距占用按钮边框位置
+//        space = buttonMargin;
+//    }
+//    [self.inputView mas_remakeConstraints:^(MASConstraintMaker *make) {
+//        make.left.equalTo(self.decreaseButton.mas_right).offset(space);
+//        make.right.equalTo(self.increaseButton.mas_left).offset(-space);
+//        make.top.bottom.offset(0);
+//    }];
+}
+
 /// 更新主题样式
 - (void)refreshTheme {
     //更新自身样式
@@ -143,6 +180,7 @@
     self.decreaseButton.theme = self.theme;
     self.increaseButton.theme = self.theme;
     self.inputView.theme = self.theme;
+//    [self layoutViews];
 }
 
 /// 点击+号按钮
@@ -150,7 +188,7 @@
     //收回键盘
     [self.inputView.textFiled resignFirstResponder];
     //执行运算逻辑
-    self.value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
+    self.value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step showThousandsSeparator:self.showThousandsSeparator];
 }
 
 /// 点击-号按钮
@@ -158,18 +196,12 @@
     //收回键盘
     [self.inputView.textFiled resignFirstResponder];
     //执行运算逻辑
-    self.value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeeDecrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
+    self.value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeeDecrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step showThousandsSeparator:self.showThousandsSeparator];
 }
 
 /// 更新输入框显示的值
 - (void)updateDisplayValue {
-    //如果外部实现了格式化器代理,则显示代理方法返回的值,否则显示内部格式化的值
-    NSString *stringValue;
-    if (self.formatterDelegate && [self.formatterDelegate respondsToSelector:@selector(stepper:formatValue:)]) {
-        stringValue = [self.formatterDelegate stepper:self formatValue:self.value];
-    } else {
-        stringValue = [SGStepperUtil formatterDoubleToString:self.value afterPoint:self.digits];
-    }
+    NSString *stringValue = [SGStepperLogic formatterDoubleToString:self.value afterPoint:self.digits showThousandsSeparator:self.showThousandsSeparator];
     self.inputView.value = stringValue;
 }
 
@@ -275,15 +307,15 @@
     }
     if (allowDigits) {
         //允许输入小数
-        if ([SGStepperUtil isPureInteger:value]) {
+        if ([SGStepperLogic isPureInteger:value]) {
             return YES;
-        } else if ([SGStepperUtil isPureDouble:value]) {
+        } else if ([SGStepperLogic isPureDouble:value]) {
             return YES;
         } else {
             return NO;
         }
     } else {
-        if ([SGStepperUtil isPureInteger:value]) {
+        if ([SGStepperLogic isPureInteger:value]) {
             return YES;
         } else {
             return NO;
@@ -326,7 +358,7 @@
         value = [NSString stringWithFormat:@"%f", self.defaultValue];
     }
     //设置到value,同时对值进行进行格式化
-    self.value = [SGStepperUtil formatterStringToDouble:value];
+    self.value = [SGStepperLogic formatterStringToDouble:value showThousandsSeparator:self.showThousandsSeparator];
 }
 
 #pragma mark - Setter And Getter
@@ -424,7 +456,7 @@
 /// - Parameter value: 值
 - (void)setValue:(double)value {
     //直接设置值时,也调用一下运算逻辑去处理最大最小值相关的逻辑
-    _value = [SGStepperLogic operateWithValue:value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:0];
+    _value = [SGStepperLogic operateWithValue:value handleType:SGStepperOpearateTypeIncrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:0 showThousandsSeparator:self.showThousandsSeparator];
     [self updateDisplayValue];
 }
 
@@ -436,19 +468,18 @@
     [self updateDisplayValue];
 }
 
-/// 设置外部格式化器代理
-/// - Parameter formatterDelegate: 代理实例
-- (void)setFormatterDelegate:(id<SGStepperValueFormatterDelegate>)formatterDelegate {
-    _formatterDelegate = formatterDelegate;
-    //刷新一下显示的样式
-    [self updateDisplayValue];
-}
-
 /// 设置光标颜色
 /// - Parameter cursorColor: 颜色
 - (void)setCursorColor:(UIColor *)cursorColor {
     _cursorColor = cursorColor;
     self.inputView.textFiled.tintColor = cursorColor;
+}
+
+/// 设置是否展示千分符
+/// - Parameter showThousandsSeparator: YES:展示 NO:不展示
+- (void)setShowThousandsSeparator:(BOOL)showThousandsSeparator {
+    _showThousandsSeparator = showThousandsSeparator;
+    [self updateDisplayValue];
 }
 
 @end

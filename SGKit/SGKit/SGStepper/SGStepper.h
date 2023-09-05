@@ -7,7 +7,6 @@
 
 #import <UIKit/UIKit.h>
 #import "SGStepperConstDefine.h"
-#import "SGStepperProtocolDefine.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -49,8 +48,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) SGStepperTheme theme;
 /// 光标颜色,默认值:[UIColor systemBlueColor]
 @property (nonatomic, strong) UIColor *cursorColor;
-/// 格式化器代理
-@property (nonatomic, weak, nullable) id <SGStepperValueFormatterDelegate> formatterDelegate;
+/// 是否展示千位分隔符,默认为NO
+@property (nonatomic, assign) BOOL showThousandsSeparator;
 
 /// 初始化方法
 /// - Parameter theme: 步进器主题

@@ -22,6 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - min: 最小值
 ///   - equalLimitDisabled: 是否允许等于极限值
 ///   - step: 步长
+///   - showThousandsSeparator 是否显示千分符
 + (double)operateWithValue:(double)value
                 handleType:(SGStepperOpearateType)operateType
               defaultValue:(double)defaultValue
@@ -29,7 +30,55 @@ NS_ASSUME_NONNULL_BEGIN
                        max:(double)max
                        min:(double)min
         equalLimitDisabled:(BOOL)equalLimitDisabled
-                      step:(double)step;
+                      step:(double)step
+    showThousandsSeparator:(BOOL)showThousandsSeparator;
+
+/// 判断字符串是否是Integer类型,支持国际化
+/// - Parameter string: 字符串
++ (BOOL)isPureInteger:(nullable NSString *)string;
+
+/// 判断字符串是否是double类型,,支持国际化
+/// - Parameter string: 字符串
++ (BOOL)isPureDouble:(nullable NSString *)string;
+
+/// 裁剪double数值到n位小数点后,四舍五入
+/// - Parameters:
+///   - value: double数值
+///   - position: 小数点位数
+///   - return 格式化后的double
++ (double)roundDoubleValue:(double)value
+                afterPoint:(short)position;
+
+/// 把double数值格式化成String,保留到n位小数点后,四舍五入,支持国际化
+/// - Parameters:
+///   - value: 值
+///   - position: 格式化后的double(字符串类型)
+/// - showThousandsSeparator 是否显示千分符
++ (nullable NSString *)formatterDoubleToString:(double)value
+                                    afterPoint:(short)position
+                        showThousandsSeparator:(BOOL)showThousandsSeparator;
+
+/// 把String数值格式化为double,支持国际化
+/// - Parameter value: 值
+/// - showThousandsSeparator 是否显示千分符
++ (double)formatterStringToDouble:(nonnull NSString *)value
+           showThousandsSeparator:(BOOL)showThousandsSeparator;
+
+/// 加法运算
+/// - Parameters:
+///   - number: 值1
+///   - anotherNumber: 值2
+///   - return 结果
+- (nonnull NSNumber *)addOperationWithNumber:(nonnull NSNumber *)number
+                                    anNumber:(nonnull NSNumber *)anotherNumber;
+
+/// 减法运算
+/// - Parameters:
+///   - number: 被减数
+///   - anotherNumber: 减数
+///   - return 结果
+- (nonnull NSNumber *)subtractOperationWithDecimalNumber:(nonnull NSNumber *)number
+                                    anOtherDecimalNumber:(nonnull NSNumber *)anotherNumber;
 
 @end
 

@@ -7,11 +7,10 @@
 
 #import <UIKit/UIKit.h>
 #import "SGStepperConstDefine.h"
-#import "SGStepperProtocolDefine.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface SGStepperButton : UIView <SGStepperButtonProtocol>
+@interface SGStepperButton : UIView
 
 /// 主题
 @property (nonatomic, assign) SGStepperTheme theme;

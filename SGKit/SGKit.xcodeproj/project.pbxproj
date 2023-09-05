@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0D659C1F2A8BBF5900E550E4 /* SGStepperUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D659C1E2A8BBF5900E550E4 /* SGStepperUtil.m */; };
 		0D659C222A8BC96100E550E4 /* SGStepperLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D659C212A8BC96100E550E4 /* SGStepperLogic.m */; };
 		0D659C272A9A561500E550E4 /* UIColor+SGKit.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D659C232A9A561500E550E4 /* UIColor+SGKit.m */; };
 		0D659C282A9A561500E550E4 /* UIColor+SGTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D659C262A9A561500E550E4 /* UIColor+SGTheme.m */; };
@@ -48,8 +47,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0D659C1D2A8BBF5900E550E4 /* SGStepperUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SGStepperUtil.h; sourceTree = "<group>"; };
-		0D659C1E2A8BBF5900E550E4 /* SGStepperUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SGStepperUtil.m; sourceTree = "<group>"; };
 		0D659C202A8BC96100E550E4 /* SGStepperLogic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SGStepperLogic.h; sourceTree = "<group>"; };
 		0D659C212A8BC96100E550E4 /* SGStepperLogic.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SGStepperLogic.m; sourceTree = "<group>"; };
 		0D659C232A9A561500E550E4 /* UIColor+SGKit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+SGKit.m"; sourceTree = "<group>"; };
@@ -65,7 +62,6 @@
 		0DA67E372A85334900DB72B0 /* SGStepperConstDefine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SGStepperConstDefine.h; sourceTree = "<group>"; };
 		0DA67E382A853EA400DB72B0 /* SGStepperDefaultTheme.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SGStepperDefaultTheme.h; sourceTree = "<group>"; };
 		0DA67E392A853EA400DB72B0 /* SGStepperDefaultTheme.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SGStepperDefaultTheme.m; sourceTree = "<group>"; };
-		0DA67E3B2A85469A00DB72B0 /* SGStepperProtocolDefine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SGStepperProtocolDefine.h; sourceTree = "<group>"; };
 		0DA67E3C2A86868500DB72B0 /* SGStepperInputView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SGStepperInputView.h; sourceTree = "<group>"; };
 		0DA67E3D2A86868500DB72B0 /* SGStepperInputView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SGStepperInputView.m; sourceTree = "<group>"; };
 		0E32406A7A3115256D22C733 /* Pods-SGKitTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SGKitTests.release.xcconfig"; path = "Target Support Files/Pods-SGKitTests/Pods-SGKitTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -142,11 +138,8 @@
 				0DA67E3C2A86868500DB72B0 /* SGStepperInputView.h */,
 				0DA67E3D2A86868500DB72B0 /* SGStepperInputView.m */,
 				0DA67E372A85334900DB72B0 /* SGStepperConstDefine.h */,
-				0DA67E3B2A85469A00DB72B0 /* SGStepperProtocolDefine.h */,
 				0DA67E382A853EA400DB72B0 /* SGStepperDefaultTheme.h */,
 				0DA67E392A853EA400DB72B0 /* SGStepperDefaultTheme.m */,
-				0D659C1D2A8BBF5900E550E4 /* SGStepperUtil.h */,
-				0D659C1E2A8BBF5900E550E4 /* SGStepperUtil.m */,
 				0D659C202A8BC96100E550E4 /* SGStepperLogic.h */,
 				0D659C212A8BC96100E550E4 /* SGStepperLogic.m */,
 				0D659C242A9A561500E550E4 /* UIColor+SGKit.h */,
@@ -467,7 +460,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA5A00D82A839838007DD0FB /* ViewController.m in Sources */,
-				0D659C1F2A8BBF5900E550E4 /* SGStepperUtil.m in Sources */,
 				0D659C272A9A561500E550E4 /* UIColor+SGKit.m in Sources */,
 				AA5A00D22A839838007DD0FB /* AppDelegate.m in Sources */,
 				0D659C222A8BC96100E550E4 /* SGStepperLogic.m in Sources */,
