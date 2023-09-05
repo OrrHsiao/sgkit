@@ -69,7 +69,7 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - number: 值1
 ///   - anotherNumber: 值2
 ///   - return 结果
-- (nonnull NSNumber *)addOperationWithNumber:(nonnull NSNumber *)number
++ (nonnull NSNumber *)addOperationWithNumber:(nonnull NSNumber *)number
                                     anNumber:(nonnull NSNumber *)anotherNumber;
 
 /// 减法运算
@@ -77,8 +77,24 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - number: 被减数
 ///   - anotherNumber: 减数
 ///   - return 结果
-- (nonnull NSNumber *)subtractOperationWithDecimalNumber:(nonnull NSNumber *)number
++ (nonnull NSNumber *)subtractOperationWithDecimalNumber:(nonnull NSNumber *)number
                                     anOtherDecimalNumber:(nonnull NSNumber *)anotherNumber;
+
+/// 校验给定的value,是否可以继续执行+/-操作
+/// - Parameters:
+///   - value: 值
+///   - operateType: 操作类型
+///   - max: 最大值
+///   - min: 最小值
+///   - equalLimitDisabled: 是否允许等于极限值
+///   - step: 步长
+///   - return YES:可以执行+/-操作,NO,不可以执行+/-操作
++ (BOOL)checkValueIsCanOperate:(double)value
+                    handleType:(SGStepperOpearateType)operateType
+                          max:(double)max
+                          min:(double)min
+           equalLimitDisabled:(BOOL)equalLimitDisabled
+                          step:(double)step;
 
 @end
 

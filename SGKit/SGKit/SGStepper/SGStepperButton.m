@@ -52,7 +52,7 @@
         case SGStepperOpearateTypeIncrease:
             title = @"+";
             break;
-        case SGStepperOpearateTypeeDecrease:
+        case SGStepperOpearateTypeDecrease:
             title = @"-";
             break;
         default:

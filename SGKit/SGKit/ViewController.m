@@ -59,10 +59,13 @@ static NSString *cellId = @"demoCellId";
         case 0:
             cell.stepper.theme = SGStepperThemeDefault;
             if (indexPath.row == 0) {
-                //单边禁用
-                cell.stepper.decreaseDisabled = YES;
+                //单边禁用,通过设置最大/最小值触发
+                cell.stepper.min = 0;
+                cell.stepper.value = 1;
             }else if (indexPath.row == 1) {
                 //可用状态
+                cell.stepper.equalLimitDisabled = YES;
+                cell.stepper.value = 2;
             }else if (indexPath.row == 2) {
                 //禁用状态
                 cell.stepper.disabled = YES;
@@ -72,10 +75,10 @@ static NSString *cellId = @"demoCellId";
             cell.stepper.theme = SGStepperThemeDefault;
             if (indexPath.row == 0) {
                 //设置最大最小值
-                cell.stepper.max = 8;
-                cell.stepper.min = 1;
-                cell.stepper.step = 2;
-                cell.stepper.equalLimitDisabled = NO;
+                cell.stepper.max = 4;
+                cell.stepper.min = 0;
+                cell.stepper.value = 2;
+                cell.stepper.equalLimitDisabled = YES;
             }
             break;
         case 2:
@@ -83,6 +86,7 @@ static NSString *cellId = @"demoCellId";
             if (indexPath.row == 0) {
                 //设置小数点
                 cell.stepper.digits = 2;
+                cell.stepper.min = -10;
             }
             break;
         case 3:
@@ -90,6 +94,7 @@ static NSString *cellId = @"demoCellId";
             if (indexPath.row == 0) {
                 //自定义步长
                 cell.stepper.step = 2;
+                cell.stepper.min = -10;
             }
             break;
         case 4:
@@ -103,25 +108,30 @@ static NSString *cellId = @"demoCellId";
             //边框风格
             cell.stepper.theme = SGStepperThemeSquare;
             if (indexPath.row == 0) {
-                //右边禁用
-                cell.stepper.increaseDisabled = YES;
+                //右边禁用,通过设置最大/最小值触发
+                cell.stepper.max = 1;
+                //左边可用,通过设置最大/最小值触发
+                cell.stepper.min = -10;
             }
             break;
         case 6:
             //圆角风格
             cell.stepper.theme = SGStepperThemeRound;
             if (indexPath.row == 0) {
-                //右边禁用
-                cell.stepper.decreaseDisabled = YES;
+                //右边禁用,通过设置最大/最小值触发
+                cell.stepper.max = 1;
+                cell.stepper.min = -10;
             }
             break;
         case 7:
             //自定义光标颜色
             cell.stepper.cursorColor = [UIColor redColor];
+            cell.stepper.min = -10;
             break;
         case 8:
             //展示千分符
             cell.stepper.showThousandsSeparator = YES;
+            cell.stepper.value = 1000;
             break;
             
         default:

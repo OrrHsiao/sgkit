@@ -18,7 +18,7 @@ typedef NS_ENUM(NSInteger, SGStepperTheme) {
 /// 数据操作类型
 typedef NS_ENUM (NSInteger, SGStepperOpearateType) {
     SGStepperOpearateTypeIncrease, // 增加
-    SGStepperOpearateTypeeDecrease, // 减少
+    SGStepperOpearateTypeDecrease, // 减少
 };
 
 #endif /* SGStepperConstDefine_h */

@@ -196,13 +196,26 @@
     //收回键盘
     [self.inputView.textFiled resignFirstResponder];
     //执行运算逻辑
-    self.value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeeDecrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step showThousandsSeparator:self.showThousandsSeparator];
+    self.value = [SGStepperLogic operateWithValue:self.value handleType:SGStepperOpearateTypeDecrease defaultValue:self.defaultValue digits:self.digits max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step showThousandsSeparator:self.showThousandsSeparator];
 }
 
 /// 更新输入框显示的值
 - (void)updateDisplayValue {
     NSString *stringValue = [SGStepperLogic formatterDoubleToString:self.value afterPoint:self.digits showThousandsSeparator:self.showThousandsSeparator];
     self.inputView.value = stringValue;
+    //更新+/-按钮的禁用状态
+    BOOL canOperateValueIncrease = [SGStepperLogic checkValueIsCanOperate:self.value handleType:SGStepperOpearateTypeIncrease max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
+    if (canOperateValueIncrease) {
+        self.increaseDisabled = NO;
+    } else {
+        self.increaseDisabled = YES;
+    }
+    BOOL canOperateValueDecrease = [SGStepperLogic checkValueIsCanOperate:self.value handleType:SGStepperOpearateTypeDecrease max:self.max min:self.min equalLimitDisabled:self.equalLimitDisabled step:self.step];
+    if (canOperateValueDecrease) {
+        self.decreaseDisabled = NO;
+    } else {
+        self.decreaseDisabled = YES;
+    }
 }
 
 #pragma mark - readonly
@@ -374,7 +387,7 @@
 /// -号按钮get方法
 - (SGStepperButton *)decreaseButton {
     if (!_decreaseButton) {
-        _decreaseButton = [[SGStepperButton alloc] initWithType:SGStepperOpearateTypeeDecrease theme:self.theme];
+        _decreaseButton = [[SGStepperButton alloc] initWithType:SGStepperOpearateTypeDecrease theme:self.theme];
         [_decreaseButton.button addTarget:self action:@selector(clickDecreaseButton) forControlEvents:UIControlEventTouchUpInside];
     }
     return _decreaseButton;
@@ -479,6 +492,23 @@
 /// - Parameter showThousandsSeparator: YES:展示 NO:不展示
 - (void)setShowThousandsSeparator:(BOOL)showThousandsSeparator {
     _showThousandsSeparator = showThousandsSeparator;
+    [self updateDisplayValue];
+}
+
+/// 设置是否允许操作大于/小于极限值时,是否允许等于极限值
+/// - Parameter equalLimitDisabled: YES:允许 NO:不允许
+- (void)setEqualLimitDisabled:(BOOL)equalLimitDisabled {
+    _equalLimitDisabled = equalLimitDisabled;
+    [self updateDisplayValue];
+}
+
+- (void)setMax:(double)max {
+    _max = max;
+    [self updateDisplayValue];
+}
+
+- (void)setMin:(double)min {
+    _min = min;
     [self updateDisplayValue];
 }
 

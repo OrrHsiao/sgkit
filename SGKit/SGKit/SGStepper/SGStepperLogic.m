@@ -172,7 +172,7 @@
 ///   - number: 值1
 ///   - anotherNumber: 值2
 ///   - return 结果
-- (nonnull NSNumber *)addOperationWithNumber:(nonnull NSNumber *)number
++ (nonnull NSNumber *)addOperationWithNumber:(nonnull NSNumber *)number
                                     anNumber:(nonnull NSNumber *)anotherNumber {
     NSDecimalNumber *num1 = [[NSDecimalNumber alloc] initWithDouble:[number doubleValue]];
     NSDecimalNumber *num2 = [[NSDecimalNumber alloc] initWithDouble:[anotherNumber doubleValue]];
@@ -185,7 +185,7 @@
 ///   - number: 被减数
 ///   - anotherNumber: 减数
 ///   - return 结果
-- (nonnull NSNumber *)subtractOperationWithDecimalNumber:(nonnull NSNumber *)number
++ (nonnull NSNumber *)subtractOperationWithDecimalNumber:(nonnull NSNumber *)number
                                     anOtherDecimalNumber:(nonnull NSNumber *)anotherNumber {
     NSDecimalNumber *num1 = [[NSDecimalNumber alloc] initWithDouble:[number doubleValue]];
     NSDecimalNumber *num2 = [[NSDecimalNumber alloc] initWithDouble:[anotherNumber doubleValue]];
@@ -193,5 +193,64 @@
     return num;
 }
 
+/// 校验给定的value,是否可以继续执行+/-操作
+/// - Parameters:
+///   - value: 值
+///   - operateType: 操作类型
+///   - max: 最大值
+///   - min: 最小值
+///   - equalLimitDisabled: 是否允许等于极限值
+///   - step: 步长
+///   - return YES:可以执行+/-操作,NO,不可以执行+/-操作
++ (BOOL)checkValueIsCanOperate:(double)value
+                    handleType:(SGStepperOpearateType)operateType
+                          max:(double)max
+                          min:(double)min
+           equalLimitDisabled:(BOOL)equalLimitDisabled
+                         step:(double)step {
+    //先校验原始值,处于区间外,对应的按钮不可点击
+    if (equalLimitDisabled == YES) {
+        if (operateType == SGStepperOpearateTypeIncrease) {
+            if (value > max) {
+                return NO;
+            }
+        } else {
+            if (value < min) {
+               return NO;
+           }
+        }
+    } else {
+        if (operateType == SGStepperOpearateTypeIncrease) {
+            if (value >= max) {
+                return NO;
+            }
+        } else {
+            if (value <= min) {
+               return NO;
+           }
+        }
+    }
+    //再校验如果增加/减少步长后的值,处于区间外,对应的按钮不可点击
+    double resultValue;
+    if (operateType == SGStepperOpearateTypeIncrease) {
+        resultValue = value + step;
+    }else {
+        resultValue = value - step;
+    }
+    if (equalLimitDisabled == YES) {
+        if (resultValue > max) {
+            return NO;
+        } else if (resultValue < min) {
+            return NO;
+        }
+    } else {
+        if (resultValue >= max) {
+            return NO;
+        } else if (resultValue <= min) {
+            return NO;
+        }
+    }
+    return YES;
+}
 
 @end
