@@ -10,16 +10,6 @@
 
 @implementation SGStepperDefaultTheme
 
-/// 步进按钮默认标题颜色,默认值:SGTheme text5
-+ (nonnull UIColor *)stepperButtonTitleColor {
-    return [UIColor text5];
-}
-
-/// 步进按钮标题禁用时颜色,默认值:SGTheme text2
-+ (nonnull UIColor *)stepperButtonTitleDisabledColor {
-    return [UIColor text2];
-}
-
 /// 步进按钮默认标题字体,默认值:系统字体17大小
 + (nonnull UIFont *)stepperButtonTitleFont {
     return [UIFont systemFontOfSize:17];
@@ -58,6 +48,11 @@
 /// 步进输入框默认标题颜色,默认值:SGTheme text5
 + (nonnull UIColor *)stepperInputViewTitleColor {
     return [UIColor text5];
+}
+
+/// 步进输入框禁用时标题颜色,默认值:SGTheme text2
++ (nonnull UIColor *)stepperInputViewTitleDisabledColor {
+    return [UIColor text2];
 }
 
 /// 步进输入框默认标题字体大小,默认值:系统字体15大小

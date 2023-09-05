@@ -54,9 +54,9 @@ static CGFloat SGStepperInputViewMargin = 3;
 - (void)refreshDisabledState {
     self.readonly = self.disabled;
     if (self.disabled == NO) {
-        self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
+        self.titleColor = [SGStepperDefaultTheme stepperInputViewTitleColor];
     } else {
-        self.titleColor = [SGStepperDefaultTheme stepperButtonTitleDisabledColor];
+        self.titleColor = [SGStepperDefaultTheme stepperInputViewTitleDisabledColor];
     }
 }
 

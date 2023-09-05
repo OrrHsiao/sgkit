@@ -73,20 +73,45 @@
 
 /// 判断字符串是否是Integer类型,支持国际化
 /// - Parameter string: 字符串
-+ (BOOL)isPureInteger:(nullable NSString *)string {
-    //国际化支持,
-    NSScanner* scan = [NSScanner localizedScannerWithString:string];
-    NSInteger val;
-    return [scan scanInteger:&val] && [scan isAtEnd];
+/// - Parameter showThousandsSeparator: 是否显示千分符
++ (BOOL)isPureInteger:(nullable NSString *)string
+showThousandsSeparator:(BOOL)showThousandsSeparator {
+    if (!showThousandsSeparator) {
+        //国际化支持,某些国家的小数点是",",如德国/西班牙等,这种方式不支持千分符
+        NSScanner* scan = [NSScanner localizedScannerWithString:string];
+        [scan setLocale: [NSLocale systemLocale]];
+        NSInteger val;
+        return [scan scanInteger:&val] && [scan isAtEnd];
+    } else {
+        //国际化支持,支持千分符
+        NSNumber *number = [self formatterStringToNumber:string showThousandsSeparator:showThousandsSeparator];
+        if (!number) {
+            return NO;
+        } else {
+            return YES;
+        }
+    }
 }
 
 /// 判断字符串是否是double类型,支持国际化
 /// - Parameter string: 字符串
-+ (BOOL)isPureDouble:(nullable NSString *)string {
-    //国际化支持,某些国家的小数点是",",如德国/西班牙等
-    NSScanner* scan = [NSScanner localizedScannerWithString:string];
-    double val;
-    return [scan scanDouble:&val] && [scan isAtEnd];
+/// - Parameter showThousandsSeparator: 是否显示千分符
++ (BOOL)isPureDouble:(nullable NSString *)string
+showThousandsSeparator:(BOOL)showThousandsSeparator {
+    if (!showThousandsSeparator) {
+        //国际化支持,某些国家的小数点是",",如德国/西班牙等,这种方式不支持千分符
+        NSScanner* scan = [NSScanner localizedScannerWithString:string];
+        double val;
+        return [scan scanDouble:&val] && [scan isAtEnd];
+    } else {
+        //国际化支持,支持千分符
+        NSNumber *number = [self formatterStringToNumber:string showThousandsSeparator:showThousandsSeparator];
+        if (!number) {
+            return NO;
+        } else {
+            return YES;
+        }
+    }
 }
 
 /// 裁剪double数值到n位小数点后,四舍五入
@@ -152,6 +177,12 @@
 /// - showThousandsSeparator 是否显示千分符
 + (double)formatterStringToDouble:(nonnull NSString *)value
            showThousandsSeparator:(BOOL)showThousandsSeparator {
+    double doubleValue = [[self formatterStringToNumber:value showThousandsSeparator:showThousandsSeparator] doubleValue];
+    return doubleValue;
+}
+
++ (nullable NSNumber *)formatterStringToNumber:(nonnull NSString *)value
+                        showThousandsSeparator:(BOOL)showThousandsSeparator {
     NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
     //小数形式
     formatter.numberStyle = NSNumberFormatterDecimalStyle;
@@ -163,8 +194,8 @@
     } else {
         formatter.groupingSize = INT_MAX;
     }
-    double doubleValue = [[formatter numberFromString:value] doubleValue];
-    return doubleValue;
+    NSNumber *numberValue = [formatter numberFromString:value];
+    return numberValue;
 }
 
 /// 加法运算
@@ -238,16 +269,24 @@
         resultValue = value - step;
     }
     if (equalLimitDisabled == YES) {
-        if (resultValue > max) {
-            return NO;
-        } else if (resultValue < min) {
-            return NO;
+        if (operateType == SGStepperOpearateTypeIncrease) {
+            if (resultValue > max) {
+                return NO;
+            }
+        } else {
+            if (resultValue < min) {
+                return NO;
+            }
         }
     } else {
-        if (resultValue >= max) {
-            return NO;
-        } else if (resultValue <= min) {
-            return NO;
+        if (operateType == SGStepperOpearateTypeIncrease) {
+            if (resultValue >= max) {
+                return NO;
+            }
+        } else {
+            if (resultValue <= min) {
+                return NO;
+            }
         }
     }
     return YES;

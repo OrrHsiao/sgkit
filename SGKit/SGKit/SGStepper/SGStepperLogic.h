@@ -35,11 +35,15 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 判断字符串是否是Integer类型,支持国际化
 /// - Parameter string: 字符串
-+ (BOOL)isPureInteger:(nullable NSString *)string;
+/// - Parameter showThousandsSeparator: 是否显示千分符
++ (BOOL)isPureInteger:(nullable NSString *)string
+showThousandsSeparator:(BOOL)showThousandsSeparator;
 
-/// 判断字符串是否是double类型,,支持国际化
+/// 判断字符串是否是double类型,支持国际化
 /// - Parameter string: 字符串
-+ (BOOL)isPureDouble:(nullable NSString *)string;
+/// - Parameter showThousandsSeparator: 是否显示千分符
++ (BOOL)isPureDouble:(nullable NSString *)string
+showThousandsSeparator:(BOOL)showThousandsSeparator;
 
 /// 裁剪double数值到n位小数点后,四舍五入
 /// - Parameters:

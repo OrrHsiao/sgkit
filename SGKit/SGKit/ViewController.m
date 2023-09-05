@@ -9,6 +9,7 @@
 #import <Masonry/Masonry.h>
 #import "DemoTableViewCell.h"
 #import "SGStepperButton.h"
+#import "SGStepperInputView.h"
 
 static NSString *cellId = @"demoCellId";
 
@@ -65,7 +66,7 @@ static NSString *cellId = @"demoCellId";
             }else if (indexPath.row == 1) {
                 //可用状态
                 cell.stepper.equalLimitDisabled = YES;
-                cell.stepper.value = 2;
+                cell.stepper.min = 0;
             }else if (indexPath.row == 2) {
                 //禁用状态
                 cell.stepper.disabled = YES;
@@ -85,7 +86,7 @@ static NSString *cellId = @"demoCellId";
             cell.stepper.theme = SGStepperThemeDefault;
             if (indexPath.row == 0) {
                 //设置小数点
-                cell.stepper.digits = 2;
+                cell.stepper.digits = 1;
                 cell.stepper.min = -10;
             }
             break;
@@ -131,7 +132,7 @@ static NSString *cellId = @"demoCellId";
         case 8:
             //展示千分符
             cell.stepper.showThousandsSeparator = YES;
-            cell.stepper.value = 1000;
+            cell.stepper.value = 1111;
             break;
             
         default:

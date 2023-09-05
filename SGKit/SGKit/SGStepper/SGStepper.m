@@ -39,7 +39,6 @@
     self = [super init];
     if (self) {
         [self initViews];
-        [self layoutViews];
         _theme = theme;
         [self resetToDefault];
     }
@@ -104,48 +103,12 @@
         //按钮有边距,控件间距占用按钮边框位置
         space = buttonMargin;
     }
-    [self.inputView mas_makeConstraints:^(MASConstraintMaker *make) {
+    [self.inputView mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.decreaseButton.mas_right).offset(space);
         make.right.equalTo(self.increaseButton.mas_left).offset(-space);
-        make.top.bottom.offset(0);
+        make.top.equalTo(self.mas_top).offset(0);
+        make.bottom.equalTo(self.mas_bottom).offset(0);
     }];
-}
-
-- (void)layoutViews {
-//    //按钮边距
-//    CGFloat buttonMargin = 0;
-//    if (self.theme == SGStepperThemeSquare) {
-//        //theme为边框时,边距等于边框宽邸
-//        buttonMargin = [SGStepperDefaultTheme stepperBoardWidth];
-//    } else {
-//        buttonMargin = 0;
-//    }
-//    [self.decreaseButton mas_remakeConstraints:^(MASConstraintMaker *make) {
-//        make.left.offset(buttonMargin);
-//        make.top.offset(buttonMargin);
-//        make.bottom.offset(-buttonMargin);
-//        make.width.equalTo(self.decreaseButton.mas_height);
-//    }];
-//    [self.increaseButton mas_remakeConstraints:^(MASConstraintMaker *make) {
-//        make.right.offset(-buttonMargin);
-//        make.top.offset(buttonMargin);
-//        make.bottom.offset(-buttonMargin);
-//        make.width.equalTo(self.decreaseButton.mas_height);
-//    }];
-//    //控件间间距
-//    CGFloat space = 0;
-//    if (buttonMargin <= 0) {
-//        //按钮没有边距,控件间距默认为1
-//        space = 1;
-//    } else {
-//        //按钮有边距,控件间距占用按钮边框位置
-//        space = buttonMargin;
-//    }
-//    [self.inputView mas_remakeConstraints:^(MASConstraintMaker *make) {
-//        make.left.equalTo(self.decreaseButton.mas_right).offset(space);
-//        make.right.equalTo(self.increaseButton.mas_left).offset(-space);
-//        make.top.bottom.offset(0);
-//    }];
 }
 
 /// 更新主题样式
@@ -320,15 +283,15 @@
     }
     if (allowDigits) {
         //允许输入小数
-        if ([SGStepperLogic isPureInteger:value]) {
+        if ([SGStepperLogic isPureInteger:value showThousandsSeparator:self.showThousandsSeparator]) {
             return YES;
-        } else if ([SGStepperLogic isPureDouble:value]) {
+        } else if ([SGStepperLogic isPureDouble:value showThousandsSeparator:self.showThousandsSeparator]) {
             return YES;
         } else {
             return NO;
         }
     } else {
-        if ([SGStepperLogic isPureInteger:value]) {
+        if ([SGStepperLogic isPureInteger:value showThousandsSeparator:self.showThousandsSeparator]) {
             return YES;
         } else {
             return NO;

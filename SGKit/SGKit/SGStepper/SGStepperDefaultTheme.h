@@ -13,12 +13,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface SGStepperDefaultTheme : NSObject
 
-/// 步进按钮默认标题颜色,默认值:SGTheme text5
-+ (nonnull UIColor *)stepperButtonTitleColor;
-
-/// 步进按钮标题禁用时颜色,默认值:SGTheme text2
-+ (nonnull UIColor *)stepperButtonTitleDisabledColor;
-
 /// 步进按钮默认标题字体,默认值:系统字体17大小
 + (nonnull UIFont *)stepperButtonTitleFont;
 
@@ -33,6 +27,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 步进输入框默认标题颜色,默认值:SGTheme text5
 + (nonnull UIColor *)stepperInputViewTitleColor;
+
+/// 步进输入框禁用时标题颜色,默认值:SGTheme text2
++ (nonnull UIColor *)stepperInputViewTitleDisabledColor;
 
 /// 步进输入框默认标题字体大小,默认值:系统字体15大小
 + (nonnull UIFont *)stepperInputViewTitleFont;

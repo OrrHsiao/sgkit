@@ -44,21 +44,19 @@
 /// 初始化默认样式
 - (void)initDefaultTheme {
     self.titleFont = [SGStepperDefaultTheme stepperButtonTitleFont];
-    //refreshTheme会设置,这里注掉
-//    self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
     self.backgroundColor = [SGStepperDefaultTheme stepperButtonDefaultBackgroundColorWithTheme:self.theme];
-    NSString *title = nil;
     switch (self.type) {
         case SGStepperOpearateTypeIncrease:
-            title = @"+";
+            [self.button setImage:[UIImage imageNamed:@"SGSteperIncrease_normal"] forState:UIControlStateNormal];
+            [self.button setImage:[UIImage imageNamed:@"SGSteperIncrease_gray"] forState:UIControlStateDisabled];
             break;
         case SGStepperOpearateTypeDecrease:
-            title = @"-";
+            [self.button setImage:[UIImage imageNamed:@"SGSteperDecrease_normal"] forState:UIControlStateNormal];
+            [self.button setImage:[UIImage imageNamed:@"SGSteperDecrease_gray"] forState:UIControlStateDisabled];
             break;
         default:
             break;
     }
-    [self.button setTitle:title forState:UIControlStateNormal];
     self.disabled = NO;
     [self refreshTheme];
 }
@@ -76,9 +74,9 @@
 - (void)refreshDisabledState {
     self.readonly = self.disabled;
     if (!self.disabled) {
-        self.titleColor = [SGStepperDefaultTheme stepperButtonTitleColor];
+        self.button.enabled = YES;
     } else {
-        self.titleColor = [SGStepperDefaultTheme stepperButtonTitleDisabledColor];
+        self.button.enabled = NO;
     }
 }
 
