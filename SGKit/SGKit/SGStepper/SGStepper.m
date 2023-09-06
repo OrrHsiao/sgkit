@@ -39,6 +39,7 @@
     self = [super init];
     if (self) {
         [self initViews];
+        [self layoutViews];
         _theme = theme;
         [self resetToDefault];
     }
@@ -69,30 +70,28 @@
     [self addSubview:self.inputView];
 }
 
-/// 视图布局
-- (void)layoutSubviews {
-    [super layoutSubviews];
+/// 布局
+- (void)layoutViews {
     //按钮边距
     CGFloat buttonMargin = 0;
     if (self.theme == SGStepperThemeSquare) {
-        //theme为边框时,边距等于边框宽邸
+        //theme为边框时,边距等于边框宽度
         buttonMargin = [SGStepperDefaultTheme stepperBoardWidth];
     } else {
         buttonMargin = 0;
     }
     //按钮宽高
-    CGFloat buttonSize = self.frame.size.height - (buttonMargin * 2);
     [self.decreaseButton mas_remakeConstraints:^(MASConstraintMaker *make) {
-        make.left.offset(buttonMargin);
-        make.top.offset(buttonMargin);
-        make.bottom.offset(-buttonMargin);
-        make.width.offset(buttonSize);
+        make.left.mas_equalTo(buttonMargin);
+        make.top.mas_equalTo(buttonMargin);
+        make.bottom.mas_equalTo(-buttonMargin);
+        make.width.mas_equalTo(self.decreaseButton.mas_height);
     }];
     [self.increaseButton mas_remakeConstraints:^(MASConstraintMaker *make) {
-        make.right.offset(-buttonMargin);
-        make.top.offset(buttonMargin);
-        make.bottom.offset(-buttonMargin);
-        make.width.offset(buttonSize);
+        make.right.mas_equalTo(-buttonMargin);
+        make.top.mas_equalTo(buttonMargin);
+        make.bottom.mas_equalTo(-buttonMargin);
+        make.width.mas_equalTo(self.increaseButton.mas_height);
     }];
     //控件间间距
     CGFloat space = 0;
@@ -104,10 +103,10 @@
         space = buttonMargin;
     }
     [self.inputView mas_remakeConstraints:^(MASConstraintMaker *make) {
-        make.left.equalTo(self.decreaseButton.mas_right).offset(space);
-        make.right.equalTo(self.increaseButton.mas_left).offset(-space);
-        make.top.equalTo(self.mas_top).offset(0);
-        make.bottom.equalTo(self.mas_bottom).offset(0);
+        make.left.mas_equalTo(self.decreaseButton.mas_right).offset(space);
+        make.right.mas_equalTo(self.increaseButton.mas_left).offset(space);
+        make.top.mas_equalTo(self.mas_top).offset(0);
+        make.bottom.mas_equalTo(self.mas_bottom).offset(0);
     }];
 }
 
@@ -143,7 +142,7 @@
     self.decreaseButton.theme = self.theme;
     self.increaseButton.theme = self.theme;
     self.inputView.theme = self.theme;
-//    [self layoutViews];
+    [self layoutViews];
 }
 
 /// 点击+号按钮

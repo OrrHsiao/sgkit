@@ -28,6 +28,7 @@
     self = [super init];
     if (self) {
         [self initViews];
+        [self layoutViews];
         _type = type;
         _theme = theme;
         [self initDefaultTheme];
@@ -39,6 +40,13 @@
 - (void)initViews {
     self.backgroundColor = [UIColor clearColor];
     [self addSubview:self.button];
+}
+
+/// 布局
+- (void)layoutViews {
+    [self.button mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.top.bottom.offset(0);
+    }];
 }
 
 /// 初始化默认样式
@@ -88,9 +96,6 @@
 /// 布局
 - (void)layoutSubviews {
     [super layoutSubviews];
-    [self.button mas_remakeConstraints:^(MASConstraintMaker *make) {
-        make.left.right.top.bottom.offset(0);
-    }];
     switch (self.theme) {
         case SGStepperThemeRound:
             self.clipsToBounds = YES;

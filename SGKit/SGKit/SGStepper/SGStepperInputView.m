@@ -9,9 +9,6 @@
 #import "SGStepperDefaultTheme.h"
 #import <Masonry/Masonry.h>
 
-/// textFiled与父视图边距
-static CGFloat SGStepperInputViewMargin = 3;
-
 @interface SGStepperInputView() <UITextFieldDelegate>
 
 @end
@@ -23,10 +20,11 @@ static CGFloat SGStepperInputViewMargin = 3;
 ///   - theme: 步进器主题
 ///   - return 实例对象
 - (instancetype)initWithTheme:(SGStepperTheme)theme {
-    self = [super initWithFrame:CGRectZero];
+    self = [super init];
     if (self) {
         self.theme = theme;
         [self initViews];
+        [self layoutViews];
         [self initDefaultTheme];
     }
     return self;
@@ -36,6 +34,13 @@ static CGFloat SGStepperInputViewMargin = 3;
 - (void)initViews {
     self.backgroundColor = [UIColor whiteColor];
     [self addSubview:self.textFiled];
+}
+
+/// 布局
+- (void)layoutViews {
+    [self.textFiled mas_remakeConstraints:^(MASConstraintMaker *make) {
+        make.edges.mas_equalTo(self).insets(UIEdgeInsetsMake(0, 0, 0, 0));
+    }];
 }
 
 /// 初始化默认值
@@ -67,14 +72,6 @@ static CGFloat SGStepperInputViewMargin = 3;
         //收回键盘
         [self.textFiled resignFirstResponder];
     }
-}
-
-/// 布局
-- (void)layoutSubviews {
-    [super layoutSubviews];
-    [self.textFiled mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.edges.equalTo(self).insets(UIEdgeInsetsMake(SGStepperInputViewMargin, SGStepperInputViewMargin, SGStepperInputViewMargin, SGStepperInputViewMargin));
-    }];
 }
 
 #pragma mark - UITextFieldDelegate
