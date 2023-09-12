@@ -110,7 +110,7 @@ static NSString *cellId = @"demoCellId";
             cell.stepper.theme = SGStepperThemeSquare;
             if (indexPath.row == 0) {
                 //右边禁用,通过设置最大/最小值触发
-                cell.stepper.max = 1;
+                cell.stepper.max = 2;
                 //左边可用,通过设置最大/最小值触发
                 cell.stepper.min = -10;
             }
@@ -120,7 +120,7 @@ static NSString *cellId = @"demoCellId";
             cell.stepper.theme = SGStepperThemeRound;
             if (indexPath.row == 0) {
                 //右边禁用,通过设置最大/最小值触发
-                cell.stepper.max = 1;
+                cell.stepper.max = 2;
                 cell.stepper.min = -10;
             }
             break;

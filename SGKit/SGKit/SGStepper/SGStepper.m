@@ -103,8 +103,8 @@
         space = buttonMargin;
     }
     [self.inputView mas_remakeConstraints:^(MASConstraintMaker *make) {
-        make.left.mas_equalTo(self.decreaseButton.mas_right).offset(space);
-        make.right.mas_equalTo(self.increaseButton.mas_left).offset(-space);
+        make.left.mas_equalTo(self.decreaseButton.mas_right).offset(space).priorityHigh();
+        make.right.mas_equalTo(self.increaseButton.mas_left).offset(-space).priorityHigh();
         make.top.mas_equalTo(self.mas_top).offset(0);
         make.bottom.mas_equalTo(self.mas_bottom).offset(0);
     }];
